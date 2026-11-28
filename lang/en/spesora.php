@@ -13,7 +13,7 @@ return [
 
     'nav' => [
         'home' => 'Home',
-        'pillars' => 'Our 4 Pillars',
+        'pillars' => 'Services',
         'method' => '5-Step Methodology',
         'references' => 'References',
         'services' => 'Services & Offers',
@@ -25,12 +25,12 @@ return [
     'hero' => [
         'badge_location' => 'SPESORA GROUP · DOUALA',
         'title' => 'Digital transformation & capacity building',
-        'subtitle' => 'Digital solutions · Professional training · Technical support',
+        'subtitle' => 'Digital transformation · Professional training · Technical support',
         'quote' => 'Building your digital transformation together: tailored solutions, strengthened skills, and lasting support.',
         'cta_diagnostic' => 'Launch Flash Performance Audit',
-        'cta_pillars' => 'Discover our 4 Pillars',
+        'cta_pillars' => 'Discover our services',
         'bullet1' => 'Instant diagnostic in 3 min',
-        'bullet2' => 'Active MySQL spedeck database',
+        'bullet2' => 'Scalable approach',
         'bullet3' => 'Executive report & Gap Analysis',
         'commitment_title' => 'Our Commitment',
         'commitment_h5' => 'Empowering technology adoption',
@@ -52,15 +52,15 @@ return [
     ],
 
     'pillars_section' => [
-        'tag' => 'SPESORA GROUP · DOUALA',
-        'title' => 'What SPESORA brings to your organization',
+        'tag' => 'SERVICES',
+        'title' => 'What SPESORA brings',
         'subtitle' => 'Four strategic pillars to support your modernization and empower your teams.',
         'p1_badge' => 'Pillar 01',
         'p1_title' => 'Performance audit',
         'p1_tagline' => 'An assessment of your tools, teams, and management before investing.',
         'p1_bullet1' => 'Mapping of current systems',
         'p1_bullet2' => 'Measuring real staff skills',
-        'p1_bullet3' => 'Quick Wins & priorities',
+        'p1_bullet3' => 'Solid launch foundations',
         'p1_cta' => 'Launch Flash Audit',
 
         'p2_badge' => 'Pillar 02',
@@ -72,7 +72,7 @@ return [
         'p2_cta' => 'Assess software needs',
 
         'p3_badge' => 'Pillar 03',
-        'p3_title' => 'Professional training',
+        'p3_title' => 'Training',
         'p3_tagline' => 'Empowered users who fully leverage their tools.',
         'p3_bullet1' => 'Hands-on business software training',
         'p3_bullet2' => 'Modern digital collaboration tools',
@@ -188,7 +188,7 @@ return [
     'banner_final' => [
         'badge' => '100% Free & No Obligation Diagnostic',
         'title' => 'Let’s build your digital transformation together',
-        'desc' => 'Complete your Flash Performance Audit in 3 minutes. Your answers are saved instantly in our secure MySQL database to generate your readiness radar and actionable roadmap.',
+        'desc' => 'Complete your Flash Performance Audit in 3 minutes. Your answers allow us to generate your readiness radar and action plan.',
         'cta_diagnostic' => 'Launch my Flash Diagnostic',
         'cta_contact' => 'Contact SPESORA GROUP (Douala)',
     ],
@@ -199,8 +199,8 @@ return [
         'clients_title' => 'Client References',
         'clients_quote' => 'Targeted, mission-based interventions with zero overhead.',
         'diagnostic_box_title' => 'Flash Diagnostic',
-        'diagnostic_box_desc' => 'Assess your tools, teams, and management before investing. Data persisted in secure MySQL database (spedeck).',
+        'diagnostic_box_desc' => 'Assess your tools, teams, and management before investing.',
         'diagnostic_box_cta' => 'Take diagnostic (3 min)',
-        'rights' => 'All rights reserved. SPEDECK MySQL database connected.',
+        'rights' => 'All rights reserved',
     ],
 ];

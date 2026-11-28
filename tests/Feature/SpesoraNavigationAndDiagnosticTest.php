@@ -27,7 +27,7 @@ class SpesoraNavigationAndDiagnosticTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
-        $response->assertSee('SPESORA GROUP · DOUALA');
+        $response->assertSee('SPESORA GROUP');
         $response->assertSee('Transformation numérique &amp; renforcement des capacités', false);
         $response->assertSee('Ce que SPESORA apporte');
         $response->assertSee('Bonnes bases de lancement');
@@ -57,7 +57,7 @@ class SpesoraNavigationAndDiagnosticTest extends TestCase
 
         // Vérification des Call-to-Action (basés sur lang/fr/spesora.php)
         $response->assertSee('Audit de performance Flash', false);
-        $response->assertSee('Évaluer mon intégration', false);
+        $response->assertSee('Lancer mon Diagnostic Flash', false);
     }
 
     public function test_services_page_displays_details_and_ctas(): void
@@ -100,7 +100,7 @@ class SpesoraNavigationAndDiagnosticTest extends TestCase
         $enServices = $this->get('/en/services');
         $enServices->assertStatus(200);
         $enServices->assertSee('Services &amp; Offers', false);
-        $enServices->assertSee('What SPESORA brings to your organization');
+        $enServices->assertSee('What SPESORA brings');
 
         // 4. Page Diagnostic en anglais (/en/diagnostic)
         $enDiag = $this->get('/en/diagnostic');
