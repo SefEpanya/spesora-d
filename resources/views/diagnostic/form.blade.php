@@ -8,7 +8,7 @@
     <!-- Breadcrumb -->
     <nav aria-label="breadcrumb" class="mb-3 no-print">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('home') }}">Accueil</a></li>
+            <li class="breadcrumb-item"><a href="{{ localized_route('home') }}">{{ __('spesora.nav.home') }}</a></li>
             <li class="breadcrumb-item active" aria-current="page">Questionnaire Diagnostic Flash</li>
         </ol>
     </nav>
@@ -45,7 +45,7 @@
     </div>
 
     <!-- Main Diagnostic Form -->
-    <form action="{{ route('diagnostic.store') }}" method="POST" id="diagnosticForm" class="needs-validation">
+    <form action="{{ localized_route('diagnostic.store') }}" method="POST" id="diagnosticForm" class="needs-validation">
         @csrf
 
         <!-- Section 1 : Organisation -->

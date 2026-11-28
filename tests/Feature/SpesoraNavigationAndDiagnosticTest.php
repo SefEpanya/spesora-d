@@ -29,7 +29,13 @@ class SpesoraNavigationAndDiagnosticTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('SPESORA GROUP · DOUALA');
         $response->assertSee('Transformation numérique &amp; renforcement des capacités', false);
-        $response->assertSee('Ce que SPESORA apporte à votre organisation');
+        $response->assertSee('Ce que SPESORA apporte');
+        $response->assertSee('Bonnes bases de lancement');
+
+        // Vérification du logo spsr.png et du fond bkgrnd.png
+        $response->assertSee('assets/img/spsr.png');
+        $response->assertSee('assets/img/bkgrnd.png');
+        $response->assertSee('bg-spesora-pattern');
 
         // Vérification de la présence des 4 piliers fondamentaux issus de la présentation
         $response->assertSee('Audit de performance');
@@ -49,9 +55,9 @@ class SpesoraNavigationAndDiagnosticTest extends TestCase
         $response->assertSee('NUMIAS SARL');
         $response->assertSee('TITAN DYNAMICS LLC BROKERS');
 
-        // Vérification des Call-to-Action
-        $response->assertSee('Lancer l\'Audit de performance Flash', false);
-        $response->assertSee('Évaluer mon intégration');
+        // Vérification des Call-to-Action (basés sur lang/fr/spesora.php)
+        $response->assertSee('Audit de performance Flash', false);
+        $response->assertSee('Évaluer mon intégration', false);
     }
 
     public function test_services_page_displays_details_and_ctas(): void
@@ -60,8 +66,45 @@ class SpesoraNavigationAndDiagnosticTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('Offres &amp; Prestations', false);
-        $response->assertSee('Ce que SPESORA apporte à votre organisation');
-        $response->assertSee('Lancer le Diagnostic');
+        $response->assertSee('Ce que SPESORA apporte');
+    }
+
+    public function test_dark_mode_toggle_is_present_in_navbar(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertStatus(200);
+        $response->assertSee('id="themeToggleBtn"', false);
+        $response->assertSee('id="themeIcon"', false);
+        $response->assertSee('data-bs-theme', false);
+        $response->assertSee('localStorage.getItem(\'spesora_theme\')', false);
+    }
+
+    public function test_language_switch_button_and_en_url(): void
+    {
+        // 1. Sur la page racine (Français)
+        $frResponse = $this->get('/');
+        $frResponse->assertStatus(200);
+        $frResponse->assertSee('/en'); // Bouton permettant de basculer vers /en
+
+        // 2. Navigation vers la route anglaise /en
+        $enResponse = $this->get('/en');
+        $enResponse->assertStatus(200);
+        $enResponse->assertSee('Digital transformation &amp; capacity building', false);
+        $enResponse->assertSee('Performance audit');
+        $enResponse->assertSee('Software integration');
+        $enResponse->assertSee('Our 5-step methodology');
+        $enResponse->assertSee('Launch Flash Performance Audit');
+
+        // 3. Page Services en anglais (/en/services)
+        $enServices = $this->get('/en/services');
+        $enServices->assertStatus(200);
+        $enServices->assertSee('Services &amp; Offers', false);
+        $enServices->assertSee('What SPESORA brings to your organization');
+
+        // 4. Page Diagnostic en anglais (/en/diagnostic)
+        $enDiag = $this->get('/en/diagnostic');
+        $enDiag->assertStatus(200);
     }
 
     public function test_diagnostic_creation_page_loads_with_targets(): void

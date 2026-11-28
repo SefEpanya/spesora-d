@@ -7,21 +7,21 @@
 
     <!-- Action Bar -->
     <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4 no-print">
-        <a href="{{ route('diagnostic.create') }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
-            <i class="bi bi-arrow-left me-1"></i> Nouveau diagnostic
+        <a href="{{ localized_route('diagnostic.create') }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+            <i class="bi bi-arrow-left me-1"></i> {{ app()->getLocale() === 'en' ? 'New Diagnostic' : 'Nouveau diagnostic' }}
         </a>
         <div class="d-flex align-items-center gap-2 flex-wrap">
             <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#emailModal">
-                <i class="bi bi-envelope-check me-1"></i> Envoyer par email
+                <i class="bi bi-envelope-check me-1"></i> {{ app()->getLocale() === 'en' ? 'Send by email' : 'Envoyer par email' }}
             </button>
-            <a href="{{ route('diagnostic.print', ['diagnostic' => $diagnostic->uuid]) }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 shadow-sm" target="_blank">
-                <i class="bi bi-file-earmark-pdf me-1"></i> Format A4 / PDF
+            <a href="{{ localized_route('diagnostic.print', ['diagnostic' => $diagnostic->uuid]) }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 shadow-sm" target="_blank">
+                <i class="bi bi-file-earmark-pdf me-1"></i> {{ app()->getLocale() === 'en' ? 'A4 / PDF format' : 'Format A4 / PDF' }}
             </a>
             <button onclick="window.print()" class="btn btn-dark btn-sm rounded-pill px-3 shadow-sm">
-                <i class="bi bi-printer me-1"></i> Imprimer
+                <i class="bi bi-printer me-1"></i> {{ app()->getLocale() === 'en' ? 'Print' : 'Imprimer' }}
             </button>
             <button type="button" class="btn btn-warning btn-sm rounded-pill px-3 shadow-sm fw-bold text-dark" data-bs-toggle="modal" data-bs-target="#consultingModal">
-                <i class="bi bi-headset me-1"></i> Être rappelé par un consultant
+                <i class="bi bi-headset me-1"></i> {{ app()->getLocale() === 'en' ? 'Request consultant call' : 'Être rappelé par un consultant' }}
             </button>
         </div>
     </div>
@@ -256,7 +256,7 @@
 <div class="modal fade no-print" id="emailModal" tabindex="-1" aria-labelledby="emailModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content rounded-4 border-0 shadow">
-            <form action="{{ route('diagnostic.send-email', ['diagnostic' => $diagnostic->uuid]) }}" method="POST">
+            <form action="{{ localized_route('diagnostic.send-email', ['diagnostic' => $diagnostic->uuid]) }}" method="POST">
                 @csrf
                 <div class="modal-header border-bottom">
                     <h5 class="modal-title fw-bold" id="emailModalLabel">
@@ -289,7 +289,7 @@
 <div class="modal fade no-print" id="consultingModal" tabindex="-1" aria-labelledby="consultingModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content rounded-4 border-0 shadow">
-            <form action="{{ route('diagnostic.request-consulting', ['diagnostic' => $diagnostic->uuid]) }}" method="POST">
+            <form action="{{ localized_route('diagnostic.request-consulting', ['diagnostic' => $diagnostic->uuid]) }}" method="POST">
                 @csrf
                 <div class="modal-header border-bottom bg-light">
                     <h5 class="modal-title fw-bold" id="consultingModalLabel">

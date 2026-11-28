@@ -16,12 +16,12 @@
                     <i class="bi bi-eye me-1"></i> Prévisualiser les Templates Emails
                 </button>
                 <ul class="dropdown-menu shadow-sm">
-                    <li><a class="dropdown-item small" href="{{ route('admin.mail-preview', ['type' => 'client']) }}" target="_blank"><i class="bi bi-person me-2 text-primary"></i> Email Rapport Client</a></li>
-                    <li><a class="dropdown-item small" href="{{ route('admin.mail-preview', ['type' => 'admin']) }}" target="_blank"><i class="bi bi-bell me-2 text-danger"></i> Email Alerte Consultant SPESORA</a></li>
-                    <li><a class="dropdown-item small" href="{{ route('admin.mail-preview', ['type' => 'consulting']) }}" target="_blank"><i class="bi bi-headset me-2 text-success"></i> Email Demande d'Accompagnement</a></li>
+                    <li><a class="dropdown-item small" href="{{ localized_route('admin.mail-preview', ['type' => 'client']) }}" target="_blank"><i class="bi bi-person me-2 text-primary"></i> Email Rapport Client</a></li>
+                    <li><a class="dropdown-item small" href="{{ localized_route('admin.mail-preview', ['type' => 'admin']) }}" target="_blank"><i class="bi bi-bell me-2 text-danger"></i> Email Alerte Consultant SPESORA</a></li>
+                    <li><a class="dropdown-item small" href="{{ localized_route('admin.mail-preview', ['type' => 'consulting']) }}" target="_blank"><i class="bi bi-headset me-2 text-success"></i> Email Demande d'Accompagnement</a></li>
                 </ul>
             </div>
-            <a href="{{ route('diagnostic.create') }}" class="btn btn-primary rounded-pill btn-sm fw-bold">
+            <a href="{{ localized_route('diagnostic.create') }}" class="btn btn-primary rounded-pill btn-sm fw-bold">
                 <i class="bi bi-plus-circle me-1"></i> Nouveau diagnostic
             </a>
         </div>
@@ -57,7 +57,7 @@
 
     <!-- Filtres & Recherche -->
     <div class="card card-custom p-3 mb-4 bg-light-subtle">
-        <form method="GET" action="{{ route('admin.dashboard') }}" class="row g-2 align-items-center">
+        <form method="GET" action="{{ localized_route('admin.dashboard') }}" class="row g-2 align-items-center">
             <div class="col-md-6">
                 <div class="input-group">
                     <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
@@ -75,7 +75,7 @@
             <div class="col-md-3 d-flex gap-2">
                 <button type="submit" class="btn btn-outline-primary w-100 rounded-pill">Filtrer</button>
                 @if(!empty($search) || !empty($status))
-                <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary rounded-pill" title="Réinitialiser"><i class="bi bi-x-lg"></i></a>
+                <a href="{{ localized_route('admin.dashboard') }}" class="btn btn-outline-secondary rounded-pill" title="Réinitialiser"><i class="bi bi-x-lg"></i></a>
                 @endif
             </div>
         </form>
@@ -140,13 +140,13 @@
                         </td>
                         <td class="text-end">
                             <div class="btn-group btn-group-sm">
-                                <a href="{{ route('diagnostic.report', ['diagnostic' => $diag->uuid]) }}" class="btn btn-outline-primary" title="Voir le rapport">
+                                <a href="{{ localized_route('diagnostic.report', ['diagnostic' => $diag->uuid]) }}" class="btn btn-outline-primary" title="Voir le rapport">
                                     <i class="bi bi-eye"></i>
                                 </a>
-                                <a href="{{ route('diagnostic.print', ['diagnostic' => $diag->uuid]) }}" class="btn btn-outline-dark" target="_blank" title="Format Impression / PDF">
+                                <a href="{{ localized_route('diagnostic.print', ['diagnostic' => $diag->uuid]) }}" class="btn btn-outline-dark" target="_blank" title="Format Impression / PDF">
                                     <i class="bi bi-printer"></i>
                                 </a>
-                                <form action="{{ route('admin.diagnostic.destroy', ['diagnostic' => $diag->uuid]) }}" method="POST" class="d-inline" onsubmit="return confirm('Confirmer la suppression de ce diagnostic ?');">
+                                <form action="{{ localized_route('admin.diagnostic.destroy', ['diagnostic' => $diag->uuid]) }}" method="POST" class="d-inline" onsubmit="return confirm('Confirmer la suppression de ce diagnostic ?');">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-outline-danger" title="Supprimer">

@@ -58,7 +58,7 @@
     <!-- Print Control Bar -->
     <div class="d-flex align-items-center justify-content-between mb-4 no-print bg-light p-3 rounded-3 border">
         <div>
-            <a href="{{ route('diagnostic.report', ['diagnostic' => $diagnostic->uuid]) }}" class="btn btn-outline-secondary btn-sm rounded-pill">
+            <a href="{{ localized_route('diagnostic.report', ['diagnostic' => $diagnostic->uuid]) }}" class="btn btn-outline-secondary btn-sm rounded-pill">
                 <i class="bi bi-arrow-left me-1"></i> Retour au rapport interactif
             </a>
         </div>
@@ -71,10 +71,13 @@
 
     <!-- Document Header -->
     <div class="print-header d-flex justify-content-between align-items-end">
-        <div>
-            <div class="fw-bold text-primary fs-5 text-uppercase" style="letter-spacing: 0.05em;">SPESORA GROUP</div>
-            <h2 class="fw-bold mb-0 text-dark">Rapport SPESORA Diagnostic Flash</h2>
-            <div class="text-muted small">Diagnostic organisationnel & Évaluation des capacités du Système d'Information</div>
+        <div class="d-flex align-items-center gap-3">
+            <img src="{{ asset('assets/img/spsr.png') }}" alt="SPESORA GROUP" style="height: 48px; border-radius: 8px;">
+            <div>
+                <div class="fw-bold text-primary fs-5 text-uppercase" style="letter-spacing: 0.05em;">SPESORA GROUP</div>
+                <h2 class="fw-bold mb-0 text-dark">Rapport SPESORA Diagnostic Flash</h2>
+                <div class="text-muted small">Diagnostic organisationnel & Évaluation des capacités du Système d'Information</div>
+            </div>
         </div>
         <div class="text-end small">
             <div><strong>Réf :</strong> #{{ substr($diagnostic->uuid, 0, 8) }}</div>
