@@ -14,7 +14,7 @@ return [
     'nav' => [
         'home' => 'Home',
         'pillars' => 'Services',
-        'method' => '5-Step Methodology',
+        'method' => 'Methodology',
         'references' => 'References',
         'services' => 'Services & Offers',
         'launch_diagnostic' => 'Launch Flash Diagnostic',

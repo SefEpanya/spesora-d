@@ -273,5 +273,35 @@ class SpesoraNavigationAndDiagnosticTest extends TestCase
         // Test mail preview
         $previewResponse = $this->get(route('admin.mail-preview', ['type' => 'client']));
         $previewResponse->assertStatus(200);
+        $response->assertSee('<meta name="robots" content="noindex, nofollow">', false);
+    }
+
+    public function test_seo_robots_sitemap_and_meta_tags(): void
+    {
+        // Vérification du fichier robots.txt
+        $robotsPath = public_path('robots.txt');
+        $this->assertFileExists($robotsPath);
+        $robotsContent = file_get_contents($robotsPath);
+        $this->assertStringContainsString('Disallow: /admin', $robotsContent);
+        $this->assertStringContainsString('Sitemap: /sitemap.xml', $robotsContent);
+
+        // Vérification du sitemap.xml multilingue
+        $sitemap = $this->get('/sitemap.xml');
+        $sitemap->assertStatus(200);
+        $sitemap->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
+        $sitemap->assertSee('<urlset', false);
+        $sitemap->assertSee('hreflang="fr"', false);
+        $sitemap->assertSee('hreflang="en"', false);
+        $sitemap->assertSee('/en/services', false);
+
+        // Vérification des balises SEO sur la page d'accueil
+        $home = $this->get('/');
+        $home->assertStatus(200);
+        $home->assertSee('<meta name="description"', false);
+        $home->assertSee('<meta name="robots" content="index, follow">', false);
+        $home->assertSee('<link rel="canonical"', false);
+        $home->assertSee('hreflang="en"', false);
+        $home->assertSee('property="og:title"', false);
+        $home->assertSee('application/ld+json', false);
     }
 }

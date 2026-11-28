@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Rapport de Diagnostic • ' . $organization->name)
+@section('meta_robots', 'noindex, nofollow')
 
 @section('content')
 <div class="container py-3" style="max-width: 1040px;">

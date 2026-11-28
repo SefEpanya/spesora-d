@@ -14,7 +14,7 @@ return [
     'nav' => [
         'home' => 'Accueil',
         'pillars' => 'Services',
-        'method' => 'Méthode en 5 étapes',
+        'method' => 'Méthode',
         'references' => 'Références',
         'services' => 'Offres & Prestations',
         'launch_diagnostic' => 'Lancer le Diagnostic Flash',

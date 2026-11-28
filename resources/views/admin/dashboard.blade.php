@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Administration & Suivi des Diagnostics • SPESORA GROUP')
+@section('meta_robots', 'noindex, nofollow')
 
 @section('content')
 <div class="container py-3">

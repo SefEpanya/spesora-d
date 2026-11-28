@@ -3,7 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', __('spesora.brand.name') . ' • ' . __('spesora.brand.full_title'))</title>
+    @php
+        $isEn = app()->getLocale() === 'en';
+        $seoTitle = trim($__env->yieldContent('title')) ?: __('spesora.brand.name') . ' • ' . __('spesora.brand.full_title');
+        $defaultMetaDesc = $isEn
+            ? 'SPESORA GROUP (Douala, Cameroon): Digital transformation, capacity building, performance audit, software integration, professional training, and technical support.'
+            : 'SPESORA GROUP (Douala, Cameroun) : Transformation numérique, renforcement des capacités, audit de performance, intégration de logiciels, formation professionnelle et support technique.';
+        $defaultMetaKeywords = $isEn
+            ? 'SPESORA GROUP, Douala, Cameroon, digital transformation, performance audit, software integration, professional training, technical support, IT diagnostic'
+            : 'SPESORA GROUP, Douala, Cameroun, transformation numérique, audit de performance, intégration de logiciels, formation professionnelle, support technique, diagnostic flash';
+        $seoDescription = trim($__env->yieldContent('meta_description')) ?: $defaultMetaDesc;
+        $seoKeywords = trim($__env->yieldContent('meta_keywords')) ?: $defaultMetaKeywords;
+        $seoRobots = trim($__env->yieldContent('meta_robots')) ?: 'index, follow';
+        $seoImage = asset('assets/img/spsr.png');
+    @endphp
+    <title>{{ $seoTitle }}</title>
+    <meta name="description" content="{{ $seoDescription }}">
+    <meta name="keywords" content="{{ $seoKeywords }}">
+    <meta name="author" content="SPESORA GROUP · Douala, Cameroun">
+    <meta name="robots" content="{{ $seoRobots }}">
+    <link rel="canonical" href="{{ url()->current() }}">
+    <link rel="alternate" hreflang="fr" href="{{ switch_locale_url('fr') }}">
+    <link rel="alternate" hreflang="en" href="{{ switch_locale_url('en') }}">
+    <link rel="alternate" hreflang="x-default" href="{{ switch_locale_url('fr') }}">
+
+    <!-- Open Graph & Social Meta -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ __('spesora.brand.name') }}">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:locale" content="{{ $isEn ? 'en_US' : 'fr_FR' }}">
+    <meta property="og:locale:alternate" content="{{ $isEn ? 'fr_FR' : 'en_US' }}">
+    <meta property="og:image" content="{{ $seoImage }}">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDescription }}">
+    <meta name="twitter:image" content="{{ $seoImage }}">
+
+    <!-- Structured Data (Schema.org JSON-LD) -->
+    @php
+        $schemaOrg = [
+            '@context' => 'https://schema.org',
+            '@type' => 'ProfessionalService',
+            'name' => 'SPESORA GROUP',
+            'url' => url('/'),
+            'logo' => $seoImage,
+            'image' => $seoImage,
+            'email' => config('spesora.support_email', 'contact@spesora.group'),
+            'description' => $seoDescription,
+            'address' => [
+                '@type' => 'PostalAddress',
+                'addressLocality' => 'Douala',
+                'addressCountry' => 'CM',
+            ],
+            'areaServed' => ['CM', 'International'],
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($schemaOrg, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    @yield('structured_data')
+
     <link rel="icon" type="image/png" href="{{ asset('assets/img/spsr.png') }}">
 
     <!-- Theme detection anti-FOUC -->
