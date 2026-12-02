@@ -2,7 +2,7 @@
 
 return [
     'brand' => [
-        'name' => 'SPESORA GROUP',
+        'name' => 'SPESORA',
         'location' => 'Douala, Cameroun',
         'sublocation' => 'Douala · Cameroun',
         'tagline' => 'Solutions numériques · Formation professionnelle · Support technique',
@@ -16,15 +16,15 @@ return [
         'pillars' => 'Services',
         'method' => 'Méthode',
         'references' => 'Références',
-        'services' => 'Offres & Prestations',
-        'launch_diagnostic' => 'Lancer le Diagnostic Flash',
+        'services' => 'Offres',
+        'launch_diagnostic' => 'Audit Flash',
         'consultant_area' => 'Espace Consultant',
-        'theme_toggle' => 'Basculer le mode sombre / clair',
+        'theme_toggle' => 'Changer mode sombre / clair',
     ],
 
     'hero' => [
-        'badge_location' => 'SPESORA GROUP · DOUALA',
-        'title' => 'Transformation numérique & renforcement des capacités',
+        'badge_location' => 'SPESORA · DOUALA',
+        'title' => 'Digitalisation & renforcement des capacités',
         'subtitle' => 'Transformation numérique · Formation professionnelle · Support technique',
         'quote' => 'Construisons ensemble votre transformation numérique : des solutions adaptées, des compétences renforcées et un accompagnement durable.',
         'cta_diagnostic' => 'Lancer l’Audit de performance Flash',
@@ -57,11 +57,11 @@ return [
         'subtitle' => 'Quatre piliers stratégiques pour accompagner votre modernisation et garantir l’autonomie de vos équipes.',
         'p1_badge' => 'Pilier 01',
         'p1_title' => 'Audit de performance',
-        'p1_tagline' => 'Un état des lieux de vos outils, de vos équipes et de votre gestion avant d’investir.',
+        'p1_tagline' => 'Un état des lieux de vos outils, analyse préalable avant d’investir.',
         'p1_bullet1' => 'Cartographie de l’existant',
         'p1_bullet2' => 'Mesure des compétences réelles',
         'p1_bullet3' => 'Bonnes bases de lancement',
-        'p1_cta' => 'Lancer l’Audit Flash',
+        'p1_cta' => 'Démarrer',
 
         'p2_badge' => 'Pilier 02',
         'p2_title' => 'Intégration de logiciels',
@@ -69,7 +69,7 @@ return [
         'p2_bullet1' => 'Analyse & Choix orienté',
         'p2_bullet2' => 'Déploiement & Configuration',
         'p2_bullet3' => 'Migration des données',
-        'p2_cta' => 'Évaluer mon intégration',
+        'p2_cta' => 'Évaluer',
 
         'p3_badge' => 'Pilier 03',
         'p3_title' => 'Formation',
@@ -77,7 +77,7 @@ return [
         'p3_bullet1' => 'Formations logicielles métiers',
         'p3_bullet2' => 'Outils collaboratifs modernes',
         'p3_bullet3' => 'Supports sur-mesure & suivi',
-        'p3_cta' => 'Diagnostiquer l’autonomie',
+        'p3_cta' => 'Consulter',
 
         'p4_badge' => 'Pilier 04',
         'p4_title' => 'Support technique',
@@ -85,7 +85,7 @@ return [
         'p4_bullet1' => 'Diagnostic & résolution incidents',
         'p4_bullet2' => 'Assistance utilisateurs réactive',
         'p4_bullet3' => 'Interventions sur site ou distance',
-        'p4_cta' => 'Tester le niveau support',
+        'p4_cta' => 'Contacter',
     ],
 
     'method' => [
@@ -198,8 +198,8 @@ return [
         'what_we_bring' => 'Ce que nous apportons',
         'clients_title' => 'Références Clients',
         'clients_quote' => 'Interventions ciblées à la mission, sans structure lourde.',
-        'diagnostic_box_title' => 'Diagnostic Flash',
-        'diagnostic_box_desc' => 'Évaluez vos outils, vos équipes et votre gestion avant d’investir.',
+        'diagnostic_box_title' => 'Contacts',
+        'diagnostic_box_desc' => 'Contact : (+237) 620-903-183',
         'diagnostic_box_cta' => 'Faire le diagnostic (3 min)',
         'rights' => 'Tous droits réservés',
     ],

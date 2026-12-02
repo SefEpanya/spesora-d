@@ -2,326 +2,289 @@
 
 @section('title', 'Rapport de Diagnostic • ' . $organization->name)
 @section('meta_robots', 'noindex, nofollow')
+@section('navbar_class', 'navbar-transparent')
 
 @section('content')
-<div class="container py-3" style="max-width: 1040px;">
-
-    <!-- Action Bar -->
-    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4 no-print">
-        <a href="{{ localized_route('diagnostic.create') }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
-            <i class="bi bi-arrow-left me-1"></i> {{ app()->getLocale() === 'en' ? 'New Diagnostic' : 'Nouveau diagnostic' }}
-        </a>
-        <div class="d-flex align-items-center gap-2 flex-wrap">
-            <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#emailModal">
-                <i class="bi bi-envelope-check me-1"></i> {{ app()->getLocale() === 'en' ? 'Send by email' : 'Envoyer par email' }}
-            </button>
-            <a href="{{ localized_route('diagnostic.print', ['diagnostic' => $diagnostic->uuid]) }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 shadow-sm" target="_blank">
-                <i class="bi bi-file-earmark-pdf me-1"></i> {{ app()->getLocale() === 'en' ? 'A4 / PDF format' : 'Format A4 / PDF' }}
-            </a>
-            <button onclick="window.print()" class="btn btn-dark btn-sm rounded-pill px-3 shadow-sm">
-                <i class="bi bi-printer me-1"></i> {{ app()->getLocale() === 'en' ? 'Print' : 'Imprimer' }}
-            </button>
-            <button type="button" class="btn btn-warning btn-sm rounded-pill px-3 shadow-sm fw-bold text-dark" data-bs-toggle="modal" data-bs-target="#consultingModal">
-                <i class="bi bi-headset me-1"></i> {{ app()->getLocale() === 'en' ? 'Request consultant call' : 'Être rappelé par un consultant' }}
-            </button>
-        </div>
-    </div>
-
-    <!-- Header Diagnostic Card -->
-    <div class="card card-custom p-4 mb-4">
-        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 border-bottom pb-3 mb-3">
-            <div>
-                <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
-                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill">
-                        {{ strtoupper($organization->sector) }}
-                    </span>
-                    <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle rounded-pill">
-                        {{ strtoupper($organization->size) }}
-                    </span>
-                    <span class="text-muted small">
-                        Réf. #{{ substr($diagnostic->uuid, 0, 8) }} • {{ $diagnostic->created_at->format('d/m/Y H:i') }}
-                    </span>
-                </div>
-                <h2 class="fw-bold mb-1">{{ $organization->name }}</h2>
-                <p class="text-muted small mb-0">Rapport d'évaluation organisationnelle & Performance du Système d'Information</p>
-            </div>
-
-            <!-- Double Score Display -->
-            <div class="d-flex align-items-center gap-3 bg-light p-3 rounded-4 border">
-                <div class="text-center pe-3 border-end">
-                    <span class="text-muted text-uppercase fw-semibold" style="font-size: 0.7rem;">Maturité SI</span>
-                    <div class="fs-2 fw-black text-dark">{{ $diagnostic->global_score }}<small class="fs-6 text-muted">/100</small></div>
-                </div>
-                <div class="text-center ps-1">
-                    <span class="text-primary text-uppercase fw-semibold" style="font-size: 0.7rem;">Adéquation Cible</span>
-                    <div class="fs-2 fw-black text-primary">{{ $diagnostic->target_readiness_score }}<small class="fs-6 text-muted">/100</small></div>
+<!-- Titan Page Header avec bkgrnd.png -->
+<section class="module bg-dark-60 about-page-header bg-spesora-plum-bkgrnd no-print" data-background="{{ asset('assets/img/bkgrnd.png') }}" style="padding: 90px 0 45px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-7">
+                <span class="label label-info font-alt">{{ strtoupper($organization->sector) }}</span>
+                <span class="label label-default font-alt">{{ strtoupper($organization->size) }}</span>
+                <h1 class="module-title font-alt align-left" style="margin-top: 12px; margin-bottom: 5px;">{{ $organization->name }}</h1>
+                <div class="module-subtitle font-serif align-left" style="margin-bottom: 0;">
+                    Réf. #{{ substr($diagnostic->uuid, 0, 8) }} &bull; {{ $diagnostic->created_at->format('d/m/Y H:i') }}
                 </div>
             </div>
-        </div>
-
-        <!-- Cibles visées -->
-        <div class="mb-3">
-            <div class="text-muted text-uppercase fw-bold mb-2" style="font-size: 0.7rem;">Objectifs Stratégiques Ciblés (Fiche de Poste) :</div>
-            <div class="d-flex flex-wrap gap-2">
-                @foreach($target_labels as $targetLabel)
-                <span class="badge bg-light text-dark border p-2 px-3 rounded-pill fw-medium">
-                    <i class="bi bi-crosshair text-primary me-1"></i> {{ $targetLabel }}
-                </span>
-                @endforeach
-            </div>
-        </div>
-
-        <!-- Executive Summary Alert -->
-        <div class="alert @if($diagnostic->target_readiness_score >= 80) alert-success @elseif($diagnostic->target_readiness_score >= 55) alert-warning @else alert-danger @endif rounded-3 mb-0" role="alert">
-            <div class="d-flex align-items-start gap-2">
-                <i class="bi @if($diagnostic->target_readiness_score >= 80) bi-check-circle-fill @elseif($diagnostic->target_readiness_score >= 55) bi-exclamation-triangle-fill @else bi-shield-slash-fill @endif fs-4"></i>
-                <div>
-                    <h6 class="fw-bold mb-1">Synthèse SPESORA GROUP</h6>
-                    <p class="small mb-0">{{ $diagnostic->executive_summary }}</p>
-                </div>
+            <div class="col-sm-5 text-right" style="padding-top: 20px;">
+                <a href="{{ localized_route('diagnostic.create') }}" class="btn btn-border-w btn-round btn-xs" style="margin: 3px;">
+                    <i class="fa fa-arrow-left"></i> {{ app()->getLocale() === 'en' ? 'New Diagnostic' : 'Nouveau diagnostic' }}
+                </a>
+                <button type="button" class="btn btn-w btn-round btn-xs" data-toggle="modal" data-target="#emailModal" style="margin: 3px;">
+                    <i class="fa fa-envelope"></i> {{ app()->getLocale() === 'en' ? 'Send by email' : 'Envoyer par email' }}
+                </button>
+                <a href="{{ localized_route('diagnostic.print', ['diagnostic' => $diagnostic->uuid]) }}" class="btn btn-w btn-round btn-xs" target="_blank" style="margin: 3px;">
+                    <i class="fa fa-file-pdf-o"></i> {{ app()->getLocale() === 'en' ? 'A4 / PDF format' : 'Format A4 / PDF' }}
+                </a>
+                <button onclick="window.print()" class="btn btn-w btn-round btn-xs" style="margin: 3px;">
+                    <i class="fa fa-print"></i> {{ app()->getLocale() === 'en' ? 'Print' : 'Imprimer' }}
+                </button>
+                <button type="button" class="btn btn-spesora-green btn-round btn-xs" data-toggle="modal" data-target="#consultingModal" style="margin: 3px;">
+                    <i class="fa fa-headphones"></i> {{ app()->getLocale() === 'en' ? 'Request consultant call' : 'Être rappelé par un consultant' }}
+                </button>
             </div>
         </div>
     </div>
+</section>
 
-    <!-- Radar Chart & 4 Pillars Grid -->
-    <div class="row g-4 mb-4">
-        <!-- Radar Chart -->
-        <div class="col-lg-5">
-            <div class="card card-custom p-4 h-100 d-flex flex-column justify-content-between">
-                <div>
-                    <div class="d-flex align-items-center justify-content-between mb-2">
-                        <h5 class="fw-bold mb-0">Radar d'Adéquation</h5>
-                        <span class="badge bg-light text-dark border">Gap Analysis</span>
-                    </div>
-                    <p class="text-muted small">Compare le niveau réel de votre organisation avec les exigences requises pour vos cibles.</p>
-                </div>
-
-                <div class="my-auto py-2">
-                    <canvas id="spesoraRadarChart" style="max-height: 280px;"></canvas>
-                </div>
-
-                <div class="d-flex justify-content-around text-center border-top pt-3 small">
-                    <div><span class="d-inline-block rounded-circle bg-primary me-1" style="width: 10px; height: 10px;"></span> Existant Réel</div>
-                    <div><span class="d-inline-block rounded-circle bg-danger me-1" style="width: 10px; height: 10px;"></span> Requis pour la Cible</div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 4 Pillars Cards -->
-        <div class="col-lg-7">
-            <div class="row g-3">
-                @foreach($pillar_scores as $pCode => $p)
-                <div class="col-md-6">
-                    <div class="card card-custom p-3 h-100 d-flex flex-column justify-content-between">
-                        <div>
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <span class="badge {{ $p['badge_class'] ?? 'bg-secondary' }}">{{ $p['level'] ?? 'Modéré' }}</span>
-                                <small class="text-muted fw-bold">PILIER</small>
-                            </div>
-                            <h6 class="fw-bold mb-2">{{ $p['name'] }}</h6>
+<div class="main">
+    <section class="module-small">
+        <div class="container">
+            <!-- Scores & Executive Summary -->
+            <div class="spesora-card">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h4 class="font-alt" style="margin-top: 0;">Objectifs Stratégiques Ciblés (Fiche de Poste) :</h4>
+                        <div style="margin-bottom: 15px;">
+                            @foreach($target_labels as $targetLabel)
+                            <span class="label label-default" style="display: inline-block; margin: 2px; padding: 6px 10px;">
+                                <i class="fa fa-crosshairs"></i> {{ $targetLabel }}
+                            </span>
+                            @endforeach
                         </div>
-
-                        <div>
-                            <div class="d-flex align-items-baseline justify-content-between mb-1">
-                                <span class="fs-4 fw-bold text-dark">{{ $p['score'] }}<small class="fs-7 text-muted">/100</small></span>
-                                <span class="small text-muted">Requis : <strong>{{ $p['requirement'] }}/100</strong></span>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="row text-center well" style="margin: 0; padding: 15px;">
+                            <div class="col-xs-6" style="border-right: 1px solid #ddd;">
+                                <div class="font-alt text-muted" style="font-size: 10px;">MATURITÉ SI</div>
+                                <div style="font-size: 28px; font-weight: 700;">{{ $diagnostic->global_score }}<small class="text-muted" style="font-size: 13px;">/100</small></div>
                             </div>
-                            <div class="progress mb-2" style="height: 6px;">
-                                <div class="progress-bar @if(!empty($p['is_compliant'])) bg-success @elseif(($p['score'] ?? 0) >= 50) bg-primary @else bg-danger @endif" 
-                                     role="progressbar" style="width: {{ $p['score'] ?? 0 }}%;"></div>
-                            </div>
-                            <div class="d-flex align-items-center justify-content-between" style="font-size: 0.75rem;">
-                                @if(($p['gap'] ?? 0) >= 0)
-                                    <span class="text-success"><i class="bi bi-check2-circle me-1"></i> Objectif atteint (+{{ round($p['gap'] ?? 0, 1) }} pts)</span>
-                                @else
-                                    <span class="text-danger fw-semibold"><i class="bi bi-arrow-down-right me-1"></i> Écart de {{ round($p['gap'] ?? 0, 1) }} pts</span>
-                                @endif
-                                <span class="text-muted">Poids : {{ round(($p['weight'] ?? 0.25) * 100) }}%</span>
+                            <div class="col-xs-6">
+                                <div class="font-alt" style="font-size: 10px; color: var(--spesora-plum);">ADÉQUATION CIBLE</div>
+                                <div style="font-size: 28px; font-weight: 700; color: var(--spesora-plum);">{{ $diagnostic->target_readiness_score }}<small class="text-muted" style="font-size: 13px;">/100</small></div>
                             </div>
                         </div>
                     </div>
                 </div>
-                @endforeach
-            </div>
-        </div>
-    </div>
 
-    <!-- Recommendations Section -->
-    <div class="card card-custom p-4 mb-4">
-        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3 border-bottom pb-3">
-            <div>
-                <h4 class="fw-bold mb-0">Plan d'Action Recommandé</h4>
-                <p class="text-muted small mb-0">Fiches actions priorisées pour combler les écarts d'adéquation constatés</p>
+                <div class="alert @if($diagnostic->target_readiness_score >= 80) alert-success @elseif($diagnostic->target_readiness_score >= 55) alert-warning @else alert-danger @endif mt-20 mb-0">
+                    <strong><i class="fa fa-info-circle"></i> Synthèse SPESORA GROUP :</strong> {{ $diagnostic->executive_summary }}
+                </div>
             </div>
 
-            <!-- Filtres Quick Wins vs Structurant -->
-            <div class="btn-group btn-group-sm" role="group">
-                <button type="button" class="btn btn-outline-secondary active filter-btn" onclick="filterRecs('all', this)">
-                    Toutes ({{ $all_recommendations->count() }})
-                </button>
-                <button type="button" class="btn btn-outline-success filter-btn" onclick="filterRecs('quick', this)">
-                    ⚡ Quick Wins ({{ $quick_wins->count() }})
-                </button>
-                <button type="button" class="btn btn-outline-primary filter-btn" onclick="filterRecs('struct', this)">
-                    🏛️ Chantiers Structurants ({{ $strategic_projects->count() }})
-                </button>
-            </div>
-        </div>
+            <!-- Radar Chart & 4 Pillars -->
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="spesora-card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <h4 class="font-alt" style="margin: 0;">Radar d'Adéquation</h4>
+                            <span class="label label-default">Gap Analysis</span>
+                        </div>
+                        <p class="text-muted small">Compare le niveau réel de votre organisation avec les exigences requises pour vos cibles.</p>
+                        <div style="height: 280px; margin: 15px 0;">
+                            <canvas id="spesoraRadarChart"></canvas>
+                        </div>
+                        <div class="row text-center small" style="border-top: 1px solid #eee; padding-top: 10px;">
+                            <div class="col-xs-6"><span style="color: #0d47a1;">&#9679;</span> Existant Réel</div>
+                            <div class="col-xs-6"><span style="color: #dc3545;">&#9679;</span> Requis pour la Cible</div>
+                        </div>
+                    </div>
+                </div>
 
-        <!-- Liste des recommandations -->
-        <div class="vstack gap-3" id="recsContainer">
-            @forelse($all_recommendations as $rec)
-            <div class="card p-3 border rounded-3 rec-card @if($rec->priority === 'Critique') border-danger-subtle bg-danger-subtle bg-opacity-10 @elseif($rec->priority === 'Élevée') border-warning-subtle bg-warning-subtle bg-opacity-10 @else bg-light-subtle @endif"
-                 data-quick="{{ $rec->is_quick_win ? 'true' : 'false' }}">
-                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
-                    <div class="d-flex align-items-center gap-2">
-                        <span class="badge bg-secondary-subtle text-secondary border">Pilier {{ $rec->pillar_code }}</span>
-                        @if($rec->priority === 'Critique')
-                            <span class="badge bg-danger text-white"><i class="bi bi-exclamation-octagon-fill me-1"></i> Priorité Critique</span>
-                        @elseif($rec->priority === 'Élevée')
-                            <span class="badge bg-warning text-dark">Priorité Élevée</span>
-                        @else
-                            <span class="badge bg-info text-dark">Priorité Moyenne</span>
+                <div class="col-md-7">
+                    <div class="row">
+                        @foreach($pillar_scores as $pCode => $p)
+                        <div class="col-sm-6">
+                            <div class="spesora-card">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                                    <span class="label label-info">{{ $p['level'] ?? 'Modéré' }}</span>
+                                    <small class="text-muted font-alt">PILIER</small>
+                                </div>
+                                <h5 class="font-alt" style="margin-top: 5px; margin-bottom: 12px;">{{ $p['name'] }}</h5>
+                                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;">
+                                    <strong style="font-size: 22px;">{{ $p['score'] }}<small class="text-muted" style="font-size: 12px;">/100</small></strong>
+                                    <span class="text-muted small">Requis : <strong>{{ $p['requirement'] }}/100</strong></span>
+                                </div>
+                                <div class="progress" style="height: 6px; margin-bottom: 8px;">
+                                    <div class="progress-bar @if(!empty($p['is_compliant'])) progress-bar-success @elseif(($p['score'] ?? 0) >= 50) progress-bar-info @else progress-bar-danger @endif"
+                                         role="progressbar" style="width: {{ $p['score'] ?? 0 }}%;"></div>
+                                </div>
+                                <div class="small" style="display: flex; justify-content: space-between;">
+                                    @if(($p['gap'] ?? 0) >= 0)
+                                        <span class="text-success"><i class="fa fa-check-circle"></i> Atteint (+{{ round($p['gap'] ?? 0, 1) }} pts)</span>
+                                    @else
+                                        <span class="text-danger"><i class="fa fa-arrow-down"></i> Écart {{ round($p['gap'] ?? 0, 1) }} pts</span>
+                                    @endif
+                                    <span class="text-muted">Poids : {{ round(($p['weight'] ?? 0.25) * 100) }}%</span>
+                                </div>
+                            </div>
+                        </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations Section -->
+            <div class="spesora-card">
+                <div class="row" style="border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 20px;">
+                    <div class="col-sm-6">
+                        <h4 class="font-alt" style="margin: 0;">Plan d'Action Recommandé</h4>
+                        <p class="text-muted small mb-0">Fiches actions priorisées pour combler les écarts d'adéquation constatés</p>
+                    </div>
+                    <div class="col-sm-6 text-right">
+                        <div class="btn-group btn-group-xs" role="group">
+                            <button type="button" class="btn btn-default active filter-btn" onclick="filterRecs('all', this)">
+                                Toutes ({{ $all_recommendations->count() }})
+                            </button>
+                            <button type="button" class="btn btn-default filter-btn" onclick="filterRecs('quick', this)">
+                                ⚡ Quick Wins ({{ $quick_wins->count() }})
+                            </button>
+                            <button type="button" class="btn btn-default filter-btn" onclick="filterRecs('struct', this)">
+                                🏛️ Chantiers Structurants ({{ $strategic_projects->count() }})
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="recsContainer">
+                    @forelse($all_recommendations as $rec)
+                    <div class="well rec-card" data-quick="{{ $rec->is_quick_win ? 'true' : 'false' }}" style="background: #fafafa; border-left: 4px solid @if($rec->priority === 'Critique') #d9534f @elseif($rec->priority === 'Élevée') #f0ad4e @else #5bc0de @endif;">
+                        <div style="margin-bottom: 8px;">
+                            <span class="label label-default">Pilier {{ $rec->pillar_code }}</span>
+                            @if($rec->priority === 'Critique')
+                                <span class="label label-danger">Priorité Critique</span>
+                            @elseif($rec->priority === 'Élevée')
+                                <span class="label label-warning">Priorité Élevée</span>
+                            @else
+                                <span class="label label-info">Priorité Moyenne</span>
+                            @endif
+                            <span class="label label-success">{{ $rec->effort_level }}</span>
+                        </div>
+
+                        <h4 class="font-alt" style="margin-top: 5px;">{{ $rec->title }}</h4>
+
+                        <div class="row" style="margin-top: 10px;">
+                            <div class="col-md-6">
+                                <div style="background: #fff; padding: 10px; border: 1px solid #eee; margin-bottom: 10px;">
+                                    <strong class="text-danger small" style="display: block;">CONSTAT / VULNÉRABILITÉ</strong>
+                                    <span class="text-muted small">{{ $rec->diagnostic_text }}</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div style="background: #fff; padding: 10px; border: 1px solid #eee; margin-bottom: 10px;">
+                                    <strong class="text-success small" style="display: block;">ACTION RECOMMANDÉE</strong>
+                                    <span class="small">{{ $rec->action_plan }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        @if($rec->impact_target_template)
+                        <div class="alert alert-info" style="padding: 8px 12px; margin-bottom: 10px;">
+                            <strong><i class="fa fa-bullseye"></i> Impact sur votre objectif :</strong> {{ $rec->impact_target_template }}
+                        </div>
                         @endif
 
-                        @if($rec->is_quick_win)
-                            <span class="badge bg-success-subtle text-success border border-success-subtle">
-                                ⚡ {{ $rec->effort_level }}
-                            </span>
-                        @else
-                            <span class="badge bg-light text-muted border">
-                                ⏳ {{ $rec->effort_level }}
-                            </span>
+                        @if(!empty($rec->suggested_tools))
+                        <div class="small">
+                            <span class="text-muted">Solutions suggérées :</span>
+                            @foreach($rec->suggested_tools as $tool)
+                            <span class="label label-default">{{ $tool }}</span>
+                            @endforeach
+                        </div>
                         @endif
                     </div>
+                    @empty
+                    <div class="alert alert-info mb-0">Aucune recommandation critique identifiée. Votre niveau est optimal.</div>
+                    @endforelse
                 </div>
-
-                <h5 class="fw-bold text-dark mb-2">{{ $rec->title }}</h5>
-
-                <div class="row g-2 mb-2">
-                    <div class="col-md-6">
-                        <div class="p-2 rounded bg-white border small">
-                            <span class="text-danger fw-bold d-block" style="font-size: 0.75rem;">🔍 CONSTAT / VULNÉRABILITÉ</span>
-                            <span class="text-muted">{{ $rec->diagnostic_text }}</span>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="p-2 rounded bg-white border small">
-                            <span class="text-success fw-bold d-block" style="font-size: 0.75rem;">💡 ACTION RECOMMANDÉE</span>
-                            <span class="text-dark fw-medium">{{ $rec->action_plan }}</span>
-                        </div>
-                    </div>
-                </div>
-
-                @if($rec->impact_target_template)
-                <div class="p-2 rounded bg-primary-subtle text-primary border border-primary-subtle small mb-2">
-                    <i class="bi bi-bullseye me-1 fw-bold"></i>
-                    <strong>Impact sur votre objectif :</strong> {{ $rec->impact_target_template }}
-                </div>
-                @endif
-
-                @if(!empty($rec->suggested_tools))
-                <div class="d-flex align-items-center gap-2 flex-wrap pt-2 border-top small">
-                    <span class="text-muted">Solutions suggérées :</span>
-                    @foreach($rec->suggested_tools as $tool)
-                    <span class="badge bg-light text-dark border">{{ $tool }}</span>
-                    @endforeach
-                </div>
-                @endif
             </div>
-            @empty
-            <div class="alert alert-info mb-0">Aucune recommandation critique identifiée. Votre niveau est optimal.</div>
-            @endforelse
         </div>
-    </div>
+    </section>
 
-    <!-- Contact CTA -->
-    <div class="card card-custom p-4 bg-dark text-white text-center no-print" style="background: linear-gradient(135deg, #0a192f 0%, #0d47a1 100%);">
-        <h4 class="fw-bold mb-2">Passez à l'action avec l'accompagnement SPESORA GROUP</h4>
-        <p class="text-light opacity-90 small mb-3 mx-auto" style="max-width: 600px;">
-            Nos experts vous accompagnent dans la mise en œuvre concrète de ces recommandations, le choix des solutions et la conduite du changement auprès de vos collaborateurs.
-        </p>
-        <div class="d-flex justify-content-center gap-3 flex-wrap">
-            <button type="button" class="btn btn-warning rounded-pill px-4 fw-bold text-dark shadow" data-bs-toggle="modal" data-bs-target="#consultingModal">
-                <i class="bi bi-headset me-1"></i> Échanger avec un consultant SPESORA
-            </button>
-            <a href="mailto:{{ config('spesora.support_email') }}?subject=Suite Diagnostic Flash - {{ urlencode($organization->name) }}" class="btn btn-outline-light rounded-pill px-4">
-                <i class="bi bi-envelope me-1"></i> Nous écrire un message
-            </a>
+    <!-- Contact CTA avec bkgrnd.png -->
+    <section class="module-small bg-dark bg-spesora-plum-bkgrnd no-print">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-8">
+                    <div class="callout-text font-alt">
+                        <h3 class="callout-title">Passez à l'action avec l'accompagnement SPESORA GROUP</h3>
+                        <p>Nos experts vous accompagnent dans la mise en œuvre concrète de ces recommandations, le choix des solutions et la conduite du changement.</p>
+                    </div>
+                </div>
+                <div class="col-sm-4 text-right">
+                    <button type="button" class="btn btn-spesora-green btn-round" data-toggle="modal" data-target="#consultingModal" style="margin-top: 10px;">
+                        <i class="fa fa-headphones"></i> Échanger avec un consultant
+                    </button>
+                </div>
+            </div>
         </div>
-    </div>
-
+    </section>
 </div>
 
-<!-- Modal: Envoyer le rapport par email -->
-<div class="modal fade no-print" id="emailModal" tabindex="-1" aria-labelledby="emailModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content rounded-4 border-0 shadow">
+<!-- Modal: Envoyer le rapport par email (Bootstrap 3) -->
+<div class="modal fade no-print" id="emailModal" tabindex="-1" role="dialog" aria-labelledby="emailModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
             <form action="{{ localized_route('diagnostic.send-email', ['diagnostic' => $diagnostic->uuid]) }}" method="POST">
                 @csrf
-                <div class="modal-header border-bottom">
-                    <h5 class="modal-title fw-bold" id="emailModalLabel">
-                        <i class="bi bi-envelope-check text-primary me-2"></i> Envoyer ce rapport par email
-                    </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title font-alt" id="emailModalLabel"><i class="fa fa-envelope"></i> Envoyer ce rapport par email</h4>
                 </div>
-                <div class="modal-body p-4">
+                <div class="modal-body">
                     <p class="text-muted small">
                         Recevez le lien d'accès direct, la synthèse exécutive et le récapitulatif des scores de <strong>{{ $organization->name }}</strong>.
                     </p>
-                    <div class="mb-3">
-                        <label for="recipient_email" class="form-label fw-bold small">Adresse email destinataire :</label>
-                        <input type="email" class="form-control rounded-3" id="recipient_email" name="email" 
-                               value="{{ $organization->contact_email ?? '' }}" placeholder="exemple@entreprise.fr" required>
+                    <div class="form-group">
+                        <label for="recipient_email">Adresse email destinataire :</label>
+                        <input type="email" class="form-control" id="recipient_email" name="email" value="{{ $organization->contact_email ?? '' }}" placeholder="exemple@entreprise.fr" required>
                     </div>
                 </div>
-                <div class="modal-footer border-top bg-light rounded-bottom-4">
-                    <button type="button" class="btn btn-outline-secondary rounded-pill btn-sm" data-bs-dismiss="modal">Annuler</button>
-                    <button type="submit" class="btn btn-primary rounded-pill btn-sm px-4 fw-bold">
-                        <i class="bi bi-send me-1"></i> Envoyer maintenant
-                    </button>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default btn-round" data-dismiss="modal">Annuler</button>
+                    <button type="submit" class="btn btn-d btn-round"><i class="fa fa-paper-plane"></i> Envoyer maintenant</button>
                 </div>
             </form>
         </div>
     </div>
 </div>
 
-<!-- Modal: Demande d'accompagnement consultant -->
-<div class="modal fade no-print" id="consultingModal" tabindex="-1" aria-labelledby="consultingModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content rounded-4 border-0 shadow">
+<!-- Modal: Demande d'accompagnement consultant (Bootstrap 3) -->
+<div class="modal fade no-print" id="consultingModal" tabindex="-1" role="dialog" aria-labelledby="consultingModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
             <form action="{{ localized_route('diagnostic.request-consulting', ['diagnostic' => $diagnostic->uuid]) }}" method="POST">
                 @csrf
-                <div class="modal-header border-bottom bg-light">
-                    <h5 class="modal-title fw-bold" id="consultingModalLabel">
-                        <i class="bi bi-headset text-primary me-2"></i> Être rappelé par SPESORA GROUP
-                    </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title font-alt" id="consultingModalLabel"><i class="fa fa-headphones"></i> Être rappelé par SPESORA GROUP</h4>
                 </div>
-                <div class="modal-body p-4">
-                    <p class="text-muted small mb-3">
+                <div class="modal-body">
+                    <p class="text-muted small">
                         Un consultant senior SPESORA GROUP analysera vos résultats et vous contactera sous 24h pour échanger sur vos priorités.
                     </p>
-                    <div class="mb-3">
-                        <label class="form-label fw-bold small">Nom complet :</label>
-                        <input type="text" class="form-control rounded-3" name="contact_name" 
-                               value="{{ $organization->contact_name ?? '' }}" required>
+                    <div class="form-group">
+                        <label>Nom complet :</label>
+                        <input type="text" class="form-control" name="contact_name" value="{{ $organization->contact_name ?? '' }}" required>
                     </div>
-                    <div class="row g-2 mb-3">
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold small">Email :</label>
-                            <input type="email" class="form-control rounded-3" name="contact_email" 
-                                   value="{{ $organization->contact_email ?? '' }}" required>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Email :</label>
+                                <input type="email" class="form-control" name="contact_email" value="{{ $organization->contact_email ?? '' }}" required>
+                            </div>
                         </div>
-                        <div class="col-md-6">
-                            <label class="form-label fw-bold small">Téléphone :</label>
-                            <input type="tel" class="form-control rounded-3" name="contact_phone" 
-                                   value="{{ $organization->contact_phone ?? '' }}" placeholder="06 12 34 56 78">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Téléphone :</label>
+                                <input type="tel" class="form-control" name="contact_phone" value="{{ $organization->contact_phone ?? '' }}" placeholder="06 12 34 56 78">
+                            </div>
                         </div>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label fw-bold small">Service ou axe d'accompagnement prioritaire :</label>
-                        <select class="form-select rounded-3" name="service_interest">
+                    <div class="form-group">
+                        <label>Service ou axe d'accompagnement prioritaire :</label>
+                        <select class="form-control" name="service_interest">
                             <option value="Audit & Cybersécurité">Audit SI & Cybersécurité (Sauvegardes, RGPD)</option>
                             <option value="Conseil Stratégique & SDSI">Conseil Stratégique & Schéma Directeur SI</option>
                             <option value="ERP, CRM & Automatisation">ERP, CRM & Automatisation des processus</option>
@@ -330,16 +293,14 @@
                             <option value="Accompagnement Global" selected>Accompagnement global sur les recommandations</option>
                         </select>
                     </div>
-                    <div class="mb-0">
-                        <label class="form-label fw-bold small">Précisions ou commentaire libre (facultatif) :</label>
-                        <textarea class="form-control rounded-3" name="message" rows="3" placeholder="Indiquez vos contraintes de calendrier ou questions particulières..."></textarea>
+                    <div class="form-group mb-0">
+                        <label>Précisions ou commentaire libre (facultatif) :</label>
+                        <textarea class="form-control" name="message" rows="3" placeholder="Indiquez vos contraintes de calendrier ou questions particulières..."></textarea>
                     </div>
                 </div>
-                <div class="modal-footer border-top bg-light rounded-bottom-4">
-                    <button type="button" class="btn btn-outline-secondary rounded-pill btn-sm" data-bs-dismiss="modal">Annuler</button>
-                    <button type="submit" class="btn btn-warning rounded-pill btn-sm px-4 fw-bold text-dark">
-                        <i class="bi bi-check-circle me-1"></i> Transmettre ma demande
-                    </button>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default btn-round" data-dismiss="modal">Annuler</button>
+                    <button type="submit" class="btn btn-spesora-green btn-round"><i class="fa fa-check-circle"></i> Transmettre ma demande</button>
                 </div>
             </form>
         </div>

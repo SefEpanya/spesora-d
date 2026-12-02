@@ -35,7 +35,7 @@ class SpesoraNavigationAndDiagnosticTest extends TestCase
         // Vérification du logo spsr.png et du fond bkgrnd.png
         $response->assertSee('assets/img/spsr.png');
         $response->assertSee('assets/img/bkgrnd.png');
-        $response->assertSee('bg-spesora-pattern');
+        $response->assertSee('bg-spesora-plum-bkgrnd');
 
         // Vérification de la présence des 4 piliers fondamentaux issus de la présentation
         $response->assertSee('Audit de performance');

@@ -2,7 +2,7 @@
 
 return [
     'brand' => [
-        'name' => 'SPESORA GROUP',
+        'name' => 'SPESORA',
         'location' => 'Douala, Cameroon',
         'sublocation' => 'Douala · Cameroon',
         'tagline' => 'Digital solutions · Professional training · Technical support',
@@ -16,14 +16,14 @@ return [
         'pillars' => 'Services',
         'method' => 'Methodology',
         'references' => 'References',
-        'services' => 'Services & Offers',
-        'launch_diagnostic' => 'Launch Flash Diagnostic',
+        'services' => 'Offers',
+        'launch_diagnostic' => 'Flash Audit',
         'consultant_area' => 'Consultant Area',
         'theme_toggle' => 'Toggle dark / light theme',
     ],
 
     'hero' => [
-        'badge_location' => 'SPESORA GROUP · DOUALA',
+        'badge_location' => 'SPESORA · DOUALA',
         'title' => 'Digital transformation & capacity building',
         'subtitle' => 'Digital transformation · Professional training · Technical support',
         'quote' => 'Building your digital transformation together: tailored solutions, strengthened skills, and lasting support.',
@@ -81,7 +81,7 @@ return [
 
         'p4_badge' => 'Pillar 04',
         'p4_title' => 'Technical support',
-        'p4_tagline' => 'Long-term support after rollout.',
+        'p4_tagline' => 'Mid and Long-term support after rollout.',
         'p4_bullet1' => 'Rapid incident diagnosis & fix',
         'p4_bullet2' => 'Responsive user assistance',
         'p4_bullet3' => 'Flexible on-site or remote support',
@@ -198,8 +198,8 @@ return [
         'what_we_bring' => 'What We Bring',
         'clients_title' => 'Client References',
         'clients_quote' => 'Targeted, mission-based interventions with zero overhead.',
-        'diagnostic_box_title' => 'Flash Diagnostic',
-        'diagnostic_box_desc' => 'Assess your tools, teams, and management before investing.',
+        'diagnostic_box_title' => 'Contacts',
+        'diagnostic_box_desc' => 'Contact : (+237) 620-903-183',
         'diagnostic_box_cta' => 'Take diagnostic (3 min)',
         'rights' => 'All rights reserved',
     ],

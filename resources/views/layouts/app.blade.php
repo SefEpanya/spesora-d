@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="{{ app()->getLocale() }}" class="h-100" data-bs-theme="light">
+<html lang="{{ app()->getLocale() }}" dir="ltr" data-bs-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     @php
         $isEn = app()->getLocale() === 'en';
-        $seoTitle = trim($__env->yieldContent('title')) ?: __('spesora.brand.name') . ' • ' . __('spesora.brand.full_title');
+        $rawTitle = trim($__env->yieldContent('title'));
+        $seoTitle = $rawTitle ? html_entity_decode($rawTitle, ENT_QUOTES, 'UTF-8') : __('spesora.brand.name') . ' • ' . __('spesora.brand.full_title');
         $defaultMetaDesc = $isEn
             ? 'SPESORA GROUP (Douala, Cameroon): Digital transformation, capacity building, performance audit, software integration, professional training, and technical support.'
             : 'SPESORA GROUP (Douala, Cameroun) : Transformation numérique, renforcement des capacités, audit de performance, intégration de logiciels, formation professionnelle et support technique.';
@@ -52,7 +54,7 @@
             'url' => url('/'),
             'logo' => $seoImage,
             'image' => $seoImage,
-            'email' => config('spesora.support_email', 'contact@spesora.group'),
+            'email' => config('spesora.support_email', 'contact@spesora.cm'),
             'description' => $seoDescription,
             'address' => [
                 '@type' => 'PostalAddress',
@@ -75,453 +77,384 @@
         })();
     </script>
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Bootstrap 5.3 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
+    <!-- Titan Default Stylesheets (Bootstrap 3.3 + Fonts + Icons + Plugins) -->
+    <link href="{{ asset('titan/lib/bootstrap/dist/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:400,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Volkhov:400i" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700,800" rel="stylesheet">
+    <link href="{{ asset('titan/lib/animate.css/animate.css') }}" rel="stylesheet">
+    <link href="{{ asset('titan/lib/components-font-awesome/css/font-awesome.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('titan/lib/et-line-font/et-line-font.css') }}" rel="stylesheet">
+    <link href="{{ asset('titan/lib/flexslider/flexslider.css') }}" rel="stylesheet">
+    <link href="{{ asset('titan/lib/owl.carousel/dist/assets/owl.carousel.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('titan/lib/owl.carousel/dist/assets/owl.theme.default.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('titan/lib/magnific-popup/dist/magnific-popup.css') }}" rel="stylesheet">
+    <link href="{{ asset('titan/lib/simple-text-rotator/simpletextrotator.css') }}" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Titan Main Stylesheet -->
+    <link href="{{ asset('titan/css/style.css') }}" rel="stylesheet">
+    <link id="color-scheme" href="{{ asset('titan/css/colors/default.css') }}" rel="stylesheet">
+
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <style>
         :root {
             --spesora-plum: #582a3d;
-            --spesora-plum-dark: #3a1625;
-            --spesora-plum-light: #733951;
             --spesora-green: #2e7d32;
-            --spesora-green-bright: #16a34a;
-            --spesora-green-light: #e8f5e9;
-            --spesora-cream: #faf7f2;
-            --spesora-card-bg: #ffffff;
-            --spesora-border: #e8e0d51a;
-            --spesora-text: #1e191c;
-            --spesora-nav-bg: rgba(255, 255, 255, 0.94);
-            --spesora-subbar-bg: #2a0f1a;
             --spesora-bg-img: url('{{ asset('assets/img/bkgrnd.png') }}');
+            --spesora-bg-business: url('{{ asset('assets/img/hand.png') }}');
+            --spesora-bg-grid: url('{{ asset('assets/img/grid.jpg') }}');
         }
 
-        [data-bs-theme="dark"] {
-            --spesora-plum: #9a486b;
-            --spesora-plum-dark: #1a0d13;
-            --spesora-plum-light: #b85d84;
-            --spesora-green: #4ade80;
-            --spesora-green-bright: #22c55e;
-            --spesora-green-light: rgba(74, 222, 128, 0.14);
-            --spesora-cream: #100e13;
-            --spesora-card-bg: #1a1620;
-            --spesora-border: #332939;
-            --spesora-text: #f3eff5;
-            --spesora-nav-bg: rgba(22, 18, 28, 0.94);
-            --spesora-subbar-bg: #0c0910;
+        /* Navbar Logo & Controls */
+        .navbar-custom .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-top: 8px;
+            padding-bottom: 8px;
         }
-
-        body {
-            background-color: var(--spesora-cream);
-            background-image: linear-gradient(rgba(250, 247, 242, 0.94), rgba(250, 247, 242, 0.94)), var(--spesora-bg-img);
-            background-repeat: repeat;
-            background-size: auto, 420px;
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            color: var(--spesora-text);
-            line-height: 1.6;
-            transition: background-color 0.25s ease, color 0.25s ease;
-        }
-
-        [data-bs-theme="dark"] body {
-            background-image: linear-gradient(rgba(16, 14, 19, 0.90), rgba(16, 14, 19, 0.92)), var(--spesora-bg-img);
-        }
-
-        /* Arrière-plan principal avec bkgrnd.png pour les sections majeures */
-        .bg-spesora-pattern {
-            background-image: linear-gradient(135deg, rgba(58, 22, 37, 0.88) 0%, rgba(88, 42, 61, 0.84) 55%, rgba(28, 12, 19, 0.92) 100%), var(--spesora-bg-img);
-            background-repeat: repeat;
-            background-size: cover, 420px;
-            background-position: center;
-        }
-
-        .bg-spesora-pattern-dark {
-            background-image: linear-gradient(135deg, rgba(20, 12, 18, 0.88) 0%, rgba(58, 22, 37, 0.85) 100%), var(--spesora-bg-img);
-            background-repeat: repeat;
-            background-size: cover, 380px;
-            background-position: center;
-        }
-
-        .bg-spesora-pattern-light {
-            background-color: var(--spesora-card-bg);
-            background-image: linear-gradient(rgba(255, 255, 255, 0.93), rgba(255, 255, 255, 0.95)), var(--spesora-bg-img);
-            background-repeat: repeat;
-            background-size: cover, 360px;
-        }
-
-        [data-bs-theme="dark"] .bg-spesora-pattern-light {
-            background-image: linear-gradient(rgba(26, 22, 32, 0.90), rgba(26, 22, 32, 0.93)), var(--spesora-bg-img);
-        }
-
-        .navbar-spesora {
-            background-color: var(--spesora-nav-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--spesora-border);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-            transition: background-color 0.25s ease, border-color 0.25s ease;
-        }
-
         .brand-logo-img {
-            height: auto;
-            width: 150px;
-            border-radius: 10px;
+            height: 70%;
+            width: auto;
+            border-radius: 4px;
             object-fit: cover;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.15);
         }
-
-        .text-spesora-plum { color: var(--spesora-plum) !important; }
-        .text-spesora-green { color: var(--spesora-green) !important; }
-
-        .btn-spesora {
-            background: linear-gradient(135deg, var(--spesora-plum) 0%, var(--spesora-plum-dark) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #ffffff !important;
-            font-weight: 600;
-            padding: 0.55rem 1.35rem;
-            border-radius: 50px;
-            box-shadow: 0 4px 14px rgba(88, 42, 61, 0.28);
+        .nav-utility-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #fff;
+            border-radius: 3px;
+            padding: 4px 10px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-top: 10px;
+            margin-left: 8px;
+            display: inline-block;
             transition: all 0.2s ease;
         }
-        .btn-spesora:hover {
-            opacity: 0.95;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(88, 42, 61, 0.38);
+        .nav-utility-btn:hover, .nav-utility-btn:focus {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            text-decoration: none;
         }
+
+        /* Arrière-plan bkgrnd.png pour les sections principales */
+        .bg-spesora-bkgrnd {
+            background-image: linear-gradient(rgba(17, 14, 18, 0.72), rgba(17, 14, 18, 0.80)), var(--spesora-bg-img) !important;
+            background-repeat: repeat !important;
+            background-size: auto, 420px !important;
+            background-position: center !important;
+        }
+
+        .bg-spesora-plum-bkgrnd {
+            background-image: linear-gradient(135deg, rgba(58, 22, 37, 0.84) 0%, rgba(88, 42, 61, 0.82) 55%, rgba(20, 12, 18, 0.90) 100%), var(--spesora-bg-img) !important;
+            background-repeat: repeat !important;
+            background-size: auto, 420px !important;
+            background-position: center !important;
+        }
+
+        .bg-spesora-plum-business {
+            background-image: linear-gradient(135deg, rgba(58, 22, 37, 0.84) 0%, rgba(88, 42, 61, 0.82) 55%, rgba(20, 12, 18, 0.90) 100%), var(--spesora-bg-business) !important;
+            background-repeat: no-repeat !important;
+            background-size: auto, 420px !important;
+            background-position: center !important;
+        }
+
+        .bg-spesora-plum-grid {
+            background-image: linear-gradient(135deg, rgba(58, 22, 37, 0.84) 0%, rgba(88, 150, 61, 0.82) 55%, rgba(20, 12, 18, 0.90) 100%), var(--spesora-bg-grid) !important;
+            background-repeat: no-repeat !important;
+            background-size: cover !important;
+            background-position: center !important;
+        }
+        /* Utilitaires compatibilité et espacement */
+        .mt-10 { margin-top: 10px; }
+        .mt-20 { margin-top: 20px; }
+        .mt-30 { margin-top: 30px; }
+        .mb-10 { margin-bottom: 10px; }
+        .mb-20 { margin-bottom: 20px; }
+        .mb-30 { margin-bottom: 30px; }
+        .mb-40 { margin-bottom: 40px; }
+        .pt-80 { padding-top: 80px; }
+        .pb-80 { padding-bottom: 80px; }
+        .p-20 { padding: 20px; }
+        .p-30 { padding: 30px; }
 
         .btn-spesora-green {
-            background: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #ffffff !important;
-            font-weight: 600;
-            padding: 0.55rem 1.35rem;
-            border-radius: 50px;
-            box-shadow: 0 4px 14px rgba(46, 125, 50, 0.3);
-            transition: all 0.2s ease;
+            background-color: var(--spesora-green);
+            color: #fff !important;
+            border: 1px solid var(--spesora-green);
         }
         .btn-spesora-green:hover {
-            opacity: 0.95;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.4);
+            background-color: #236327;
+            border-color: #236327;
         }
 
-        .btn-spesora-outline {
-            border: 2px solid var(--spesora-plum);
-            color: var(--spesora-plum) !important;
-            font-weight: 600;
-            border-radius: 50px;
-            transition: all 0.2s ease;
-        }
-        .btn-spesora-outline:hover {
-            background-color: var(--spesora-plum);
-            color: #ffffff !important;
+        .spesora-card {
+            background: #fff;
+            border: 1px solid #eaeaea;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 2px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
         }
 
-        .card-custom {
-            border: 1px solid var(--spesora-border);
-            border-radius: 1.25rem;
-            background-color: var(--spesora-card-bg);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
-            transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.25s ease, border-color 0.25s ease;
+        /* Dark Mode Overrides pour Titan */
+        [data-bs-theme="dark"] body,
+        [data-bs-theme="dark"] .main,
+        [data-bs-theme="dark"] .module {
+            background-color: #101010;
+            color: #e2dce6;
         }
-
-        .hover-lift:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.10);
+        [data-bs-theme="dark"] .module-title,
+        [data-bs-theme="dark"] h1, [data-bs-theme="dark"] h2, [data-bs-theme="dark"] h3,
+        [data-bs-theme="dark"] h4, [data-bs-theme="dark"] h5, [data-bs-theme="dark"] h6,
+        [data-bs-theme="dark"] .features-title,
+        [data-bs-theme="dark"] .alt-features-title {
+            color: #f6f2f8;
         }
-
-        .pill-badge {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.35rem 0.95rem;
-            border-radius: 50px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-        }
-
-        .pill-plum {
-            background-color: rgba(88, 42, 61, 0.12);
-            color: var(--spesora-plum);
-            border: 1px solid rgba(88, 42, 61, 0.25);
-        }
-
-        .pill-green {
-            background-color: var(--spesora-green-light);
-            color: var(--spesora-green);
-            border: 1px solid rgba(46, 125, 50, 0.3);
-        }
-
-        .lang-switch-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            padding: 0.35rem 0.75rem;
-            border-radius: 50px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            text-decoration: none;
-            transition: all 0.2s ease;
-            border: 1px solid var(--spesora-border);
-        }
-        .lang-switch-btn:hover {
-            transform: translateY(-1px);
-        }
-
-        .theme-toggle-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid var(--spesora-border);
-            background-color: transparent;
-            color: var(--spesora-text);
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .theme-toggle-btn:hover {
-            background-color: rgba(88, 42, 61, 0.1);
-            transform: rotate(15deg);
-        }
-
-        .nav-link {
-            font-weight: 500;
-            transition: color 0.15s ease;
-        }
-        .nav-link:hover {
-            color: var(--spesora-plum) !important;
-        }
-
-        [data-bs-theme="dark"] .bg-white {
-            background-color: #1a1620 !important;
-        }
-        [data-bs-theme="dark"] .bg-light {
-            background-color: #231e2b !important;
-        }
-        [data-bs-theme="dark"] .text-dark {
-            color: #f3eff5 !important;
-        }
+        [data-bs-theme="dark"] .module-subtitle,
         [data-bs-theme="dark"] .text-muted {
-            color: #a99eb0 !important;
+            color: #a89eb0 !important;
         }
-        [data-bs-theme="dark"] .border {
+        [data-bs-theme="dark"] .spesora-card,
+        [data-bs-theme="dark"] .panel-default,
+        [data-bs-theme="dark"] .panel-default > .panel-heading,
+        [data-bs-theme="dark"] .well,
+        [data-bs-theme="dark"] .modal-content {
+            background-color: #1d1924 !important;
             border-color: #332939 !important;
+            color: #e2dce6 !important;
         }
-        [data-bs-theme="dark"] .table {
-            --bs-table-bg: #1a1620;
-            --bs-table-color: #f3eff5;
-            --bs-table-border-color: #332939;
+        [data-bs-theme="dark"] .panel-default > .panel-heading a {
+            color: #f6f2f8;
         }
-        [data-bs-theme="dark"] .form-control,
-        [data-bs-theme="dark"] .form-select {
-            background-color: #15121a;
-            border-color: #3d3243;
-            color: #f3eff5;
+        [data-bs-theme="dark"] .form-control {
+            background-color: #14111a;
+            border-color: #3b3042;
+            color: #f6f2f8;
         }
-        [data-bs-theme="dark"] .form-control:focus,
-        [data-bs-theme="dark"] .form-select:focus {
-            background-color: #1a1620;
-            border-color: var(--spesora-plum);
-            color: #f3eff5;
+        [data-bs-theme="dark"] .table > thead > tr > th,
+        [data-bs-theme="dark"] .table > tbody > tr > td {
+            border-color: #332939;
+            color: #e2dce6;
+        }
+        [data-bs-theme="dark"] .table-hover > tbody > tr:hover {
+            background-color: #262030;
+        }
+        [data-bs-theme="dark"] hr.divider-w {
+            border-top-color: #332939;
+        }
+        [data-bs-theme="dark"] .side-image-text {
+            background-color: #191520;
+            color: #e2dce6;
+        }
+        [data-bs-theme="dark"] .breadcrumb {
+            background-color: #1d1924;
         }
 
         @media print {
-            .no-print { display: none !important; }
-            body { background-color: #ffffff !important; background-image: none !important; }
-            .card-custom { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+            .no-print, .navbar-custom, .footer, .scroll-up, .page-loader {
+                display: none !important;
+            }
+            .main {
+                margin-top: 0 !important;
+            }
         }
     </style>
     @yield('styles')
 </head>
-<body class="d-flex flex-column h-100">
-
-    <!-- Top Sub-Bar -->
-    <div class="py-1 px-3 small no-print" style="background-color: var(--spesora-subbar-bg); font-size: 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.08);">
-        <div class="container d-flex justify-content-between align-items-center text-white">
-            <div class="d-flex align-items-center gap-3">
-                <span><i class="bi bi-geo-alt-fill text-warning me-1"></i> {{ __('spesora.brand.name') }} · <strong>{{ __('spesora.brand.sublocation') }}</strong></span>
-                <span class="d-none d-md-inline text-white-50">|</span>
-                <span class="d-none d-md-inline text-white-50">{{ __('spesora.brand.tagline') }}</span>
-            </div>
-            <div class="d-flex align-items-center gap-3">
-                <span class="d-none d-sm-inline"><i class="bi bi-envelope me-1 text-warning"></i> {{ config('spesora.support_email', 'contact@spesora.group') }}</span>
-                <a href="{{ localized_route('admin.dashboard') }}" class="text-white text-decoration-none opacity-75 hover-opacity-100">
-                    <i class="bi bi-shield-lock me-1"></i> {{ __('spesora.nav.consultant_area') }}
-                </a>
-            </div>
+<body data-spy="scroll" data-target=".onpage-navigation" data-offset="60">
+    <main>
+        <div class="page-loader">
+            <div class="loader">Loading...</div>
         </div>
-    </div>
 
-    <!-- Navigation Header -->
-    <header class="navbar navbar-expand-lg navbar-spesora sticky-top no-print">
-        <div class="container py-2">
-            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ localized_route('home') }}">
-                <img src="{{ asset('assets/img/spsr.png') }}" alt="{{ __('spesora.brand.name') }}" class="brand-logo-img">
-            </a>
-
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarContent">
-                <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
-                    <li class="nav-item">
-                        <a class="nav-link {{ (request()->routeIs('home') || request()->routeIs('en.home')) ? 'active fw-bold text-spesora-plum' : '' }}" href="{{ localized_route('home') }}">
-                            {{ __('spesora.nav.home') }}
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ localized_route('home') }}#services">
-                            {{ __('spesora.nav.pillars') }}
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ localized_route('home') }}#methode">
-                            {{ __('spesora.nav.method') }}
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ localized_route('home') }}#references">
-                            {{ __('spesora.nav.references') }}
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link {{ (request()->routeIs('services') || request()->routeIs('en.services')) ? 'active fw-bold text-spesora-plum' : '' }}" href="{{ localized_route('services') }}">
-                            {{ __('spesora.nav.services') }}
-                        </a>
-                    </li>
-                </ul>
-
-                <div class="d-flex align-items-center gap-2 flex-wrap">
-                    <!-- Language Switcher (FR to EN with /en URL) -->
-                    @if(app()->getLocale() === 'en')
-                        <a href="{{ switch_locale_url('fr') }}" class="lang-switch-btn bg-light text-dark shadow-sm" title="Passer en Français">
-                            <i class="bi bi-globe2 text-spesora-plum"></i>
-                            <span class="badge bg-secondary-subtle text-secondary me-1">EN</span>
-                            <span class="text-primary fw-bold">FR &rarr;</span>
-                        </a>
-                    @else
-                        <a href="{{ switch_locale_url('en') }}" class="lang-switch-btn bg-light text-dark shadow-sm" title="Switch to English (/en)">
-                            <i class="bi bi-globe2 text-spesora-plum"></i>
-                            <span class="badge bg-secondary-subtle text-secondary me-1">FR</span>
-                            <span class="text-primary fw-bold">EN (/en) &rarr;</span>
-                        </a>
-                    @endif
-
-                    <!-- Dark Mode Toggle Icon -->
-                    <button type="button" class="theme-toggle-btn shadow-sm" id="themeToggleBtn" title="{{ __('spesora.nav.theme_toggle') }}" aria-label="{{ __('spesora.nav.theme_toggle') }}">
-                        <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+        <!-- Titan Navigation Header -->
+        <nav class="navbar navbar-custom navbar-fixed-top @yield('navbar_class', '')" role="navigation">
+            <div class="container" style="padding:1%;">
+                <div class="navbar-header">
+                    <button class="navbar-toggle" type="button" data-toggle="collapse" data-target="#custom-collapse">
+                        <span class="sr-only">Toggle navigation</span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
                     </button>
-
-                    <!-- CTA Diagnostic Button -->
-                    <a href="{{ localized_route('diagnostic.create') }}" class="btn btn-spesora btn-sm">
-                        <i class="bi bi-speedometer2 me-1"></i> {{ __('spesora.nav.launch_diagnostic') }}
+                    <a class="navbar-brand" href="{{ localized_route('home') }}">
+                        <img src="{{ asset('assets/img/spesora.png') }}" alt="{{ __('spesora.brand.name') }}" class="brand-logo-img">
                     </a>
                 </div>
-            </div>
-        </div>
-    </header>
 
-    <!-- Main Content -->
-    <main class="flex-shrink-0 my-3">
-        <div class="container mb-3 no-print">
-            @if(session('success'))
-                <div class="alert alert-success alert-dismissible fade show rounded-4 shadow-sm d-flex align-items-center" role="alert" style="background-color: var(--spesora-green-light);">
-                    <i class="bi bi-check-circle-fill fs-5 me-2 text-success"></i>
-                    <div>{{ session('success') }}</div>
-                    <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Fermer"></button>
-                </div>
-            @endif
-
-            @if(session('error'))
-                <div class="alert alert-danger alert-dismissible fade show rounded-4 shadow-sm d-flex align-items-center" role="alert">
-                    <i class="bi bi-exclamation-triangle-fill fs-5 me-2 text-danger"></i>
-                    <div>{{ session('error') }}</div>
-                    <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Fermer"></button>
-                </div>
-            @endif
-
-            @if($errors->any())
-                <div class="alert alert-danger alert-dismissible fade show rounded-4 shadow-sm" role="alert">
-                    <div class="fw-bold mb-1"><i class="bi bi-x-circle me-1"></i> Veuillez corriger les erreurs ci-dessous :</div>
-                    <ul class="mb-0 small ps-3">
-                        @foreach($errors->all() as $err)
-                            <li>{{ $err }}</li>
-                        @endforeach
-                    </ul>
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
-                </div>
-            @endif
-        </div>
-
-        @yield('content')
-    </main>
-
-    <!-- Footer Officiel SPESORA GROUP avec bkgrnd.png et logo spsr.png -->
-    <footer class="footer mt-auto text-white pt-5 pb-4 no-print bg-spesora-pattern-dark" style="border-top:0.2px solid #555;">
-        <div class="container">
-            <div class="row g-4 mb-4">
-                <div class="col-lg-4">
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                        <img src="{{ asset('assets/img/spsr.png') }}" alt="{{ __('spesora.brand.name') }}" class="brand-logo-img">
-                    </div>
-                    <p class="text-white-50 small mb-3">
-                        {{ __('spesora.footer.desc') }}
-                    </p>
-                </div>
-
-                <div class="col-lg-2 col-6">
-                    <h6 class="text-uppercase fw-bold text-warning mb-3" style="font-size: 0.8rem; letter-spacing: 0.05em;">{{ __('spesora.footer.what_we_bring') }}</h6>
-                    <ul class="list-unstyled small text-white-50">
-                        <li class="mb-2"><a href="{{ localized_route('home') }}#services" class="text-white-50 text-decoration-none hover-white">{{ __('spesora.pillars_section.p1_title') }}</a></li>
-                        <li class="mb-2"><a href="{{ localized_route('home') }}#services" class="text-white-50 text-decoration-none hover-white">{{ __('spesora.pillars_section.p2_title') }}</a></li>
-                        <li class="mb-2"><a href="{{ localized_route('home') }}#services" class="text-white-50 text-decoration-none hover-white">{{ __('spesora.pillars_section.p3_title') }}</a></li>
-                        <li class="mb-2"><a href="{{ localized_route('home') }}#services" class="text-white-50 text-decoration-none hover-white">{{ __('spesora.pillars_section.p4_title') }}</a></li>
-                    </ul>
-                </div>
-
-                <div class="col-lg-3 col-6">
-                    <h6 class="text-uppercase fw-bold text-warning mb-3" style="font-size: 0.8rem; letter-spacing: 0.05em;">{{ __('spesora.footer.clients_title') }}</h6>
-                    <ul class="list-unstyled small text-white-50">
-                        <li class="mb-2"><strong>NUMIAS SARL</strong></li>
-                        <li class="mb-2"><strong>TITAN DYNAMICS LLC BROKERS</strong></li>
-                        <li class="mb-2 text-white-50 pt-1" style="font-size: 0.75rem;">
-                            <em>{{ __('spesora.footer.clients_quote') }}</em>
+                <div class="collapse navbar-collapse" id="custom-collapse">
+                    <ul class="nav navbar-nav navbar-right">
+                        <li>
+                            <a href="{{ localized_route('home') }}">{{ __('spesora.nav.home') }}</a>
+                        </li>
+                        <li>
+                            <a href="{{ localized_route('home') }}#services">{{ __('spesora.nav.pillars') }}</a>
+                        </li>
+                        <li>
+                            <a href="{{ localized_route('home') }}#methode">{{ __('spesora.nav.method') }}</a>
+                        </li>
+                        <li>
+                            <a href="{{ localized_route('home') }}#references">{{ __('spesora.nav.references') }}</a>
+                        </li>
+                        <li>
+                            <a href="{{ localized_route('services') }}">{{ __('spesora.nav.services') }}</a>
+                        </li>
+                        <li>
+                            <a href="{{ localized_route('diagnostic.create') }}" style="color: #6ee7b7; font-weight: 700;">
+                                <i class="fa fa-tachometer"></i> {{ __('spesora.nav.launch_diagnostic') }}
+                            </a>
+                        </li>
+                        <!-- <li>
+                            <a href="{{ localized_route('admin.dashboard') }}" title="{{ __('spesora.nav.consultant_area') }}">
+                                <i class="fa fa-lock"></i> Admin
+                            </a>
+                        </li> -->
+                        <li>
+                            <button type="button" id="themeToggleBtn" class="nav-utility-btn" title="{{ __('spesora.nav.theme_toggle') }}" aria-label="{{ __('spesora.nav.theme_toggle') }}">
+                                <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+                            </button>
+                        </li>
+                        <li>
+                            @if(app()->getLocale() === 'en')
+                                <a href="{{ switch_locale_url('fr') }}" class="nav-utility-btn" title="Français">
+                                    <i class="fa fa-globe"></i> EN &rarr; FR
+                                </a>
+                            @else
+                                <a href="{{ switch_locale_url('en') }}" class="nav-utility-btn" title="English (/en)">
+                                    <i class="fa fa-globe"></i> FR &rarr; EN
+                                </a>
+                            @endif
                         </li>
                     </ul>
                 </div>
+            </div>
+        </nav>
 
-                <div class="col-lg-3">
-                    <h6 class="text-uppercase fw-bold text-warning mb-3" style="font-size: 0.8rem; letter-spacing: 0.05em;">{{ __('spesora.footer.diagnostic_box_title') }}</h6>
-                    <p class="text-white-50 small mb-3">
-                        {{ __('spesora.footer.diagnostic_box_desc') }}
-                    </p>
-                    <a href="{{ localized_route('diagnostic.create') }}" class="btn btn-spesora-green btn-sm w-100 rounded-pill">
-                        <i class="bi bi-play-circle me-1"></i> {{ __('spesora.footer.diagnostic_box_cta') }}
-                    </a>
+        <!-- Flash Alerts (if any) -->
+        @if(session('success') || session('error') || $errors->any())
+            <div class="container no-print" style="margin-top: 75px; margin-bottom: -45px; position: relative; z-index: 20;">
+                @if(session('success'))
+                    <div class="alert alert-success alert-dismissible" role="alert">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <i class="fa fa-check-circle"></i> {{ session('success') }}
+                    </div>
+                @endif
+
+                @if(session('error'))
+                    <div class="alert alert-danger alert-dismissible" role="alert">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <i class="fa fa-exclamation-triangle"></i> {{ session('error') }}
+                    </div>
+                @endif
+
+                @if($errors->any())
+                    <div class="alert alert-danger alert-dismissible" role="alert">
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <strong><i class="fa fa-times-circle"></i> Veuillez corriger les erreurs ci-dessous :</strong>
+                        <ul class="mb-0" style="margin-top: 5px;">
+                            @foreach($errors->all() as $err)
+                                <li>{{ $err }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+            </div>
+        @endif
+
+        @yield('content')
+
+        <!-- Titan Footer Widgets avec bkgrnd.png et logo spsr.png -->
+        <div class="module-small bg-dark bg-spesora-bkgrnd no-print">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-3">
+                        <div class="widget">
+                            <div style="display: flex; align-items: self-start; gap: 10px; margin-bottom: 12px; height:50px;">
+                                <img src="{{ asset('assets/img/spesora.png') }}" alt="{{ __('spesora.brand.name') }}" class="brand-logo-img">
+                            </div>
+                            <p>{{ __('spesora.footer.desc') }}</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="widget">
+                            <h5 class="widget-title font-alt">{{ __('spesora.footer.what_we_bring') }}</h5>
+                            <ul class="icon-list">
+                                <li><a href="{{ localized_route('home') }}#services">{{ __('spesora.pillars_section.p1_title') }}</a></li>
+                                <li><a href="{{ localized_route('home') }}#services">{{ __('spesora.pillars_section.p2_title') }}</a></li>
+                                <li><a href="{{ localized_route('home') }}#services">{{ __('spesora.pillars_section.p3_title') }}</a></li>
+                                <li><a href="{{ localized_route('home') }}#services">{{ __('spesora.pillars_section.p4_title') }}</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="widget">
+                            <h5 class="widget-title font-alt">{{ __('spesora.footer.clients_title') }}</h5>
+                            <ul class="icon-list">
+                                <li><strong>NUMIAS SARL</strong></li>
+                                <li><strong>TITAN DYNAMICS LLC BROKERS</strong></li>
+                                <li style="margin-top: 8px; opacity: 0.75;"><em>{{ __('spesora.footer.clients_quote') }}</em></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-sm-3">
+                        <div class="widget">
+                            <h5 class="widget-title font-alt">{{ __('spesora.footer.diagnostic_box_title') }}</h5>
+                            <p>{{ __('spesora.footer.diagnostic_box_desc') }}</p>
+                            <p>{{ __('spesora.brand.sublocation') }}<br>Email: <a href="mailto:{{ config('spesora.support_email', 'contact@spesora.cm') }}">{{ config('spesora.support_email', 'contact@spesora.cm') }}</a></p>
+                            <a href="{{ localized_route('diagnostic.create') }}" class="btn btn-border-w btn-round btn-sm">
+                                <i class="fa fa-play-circle"></i> {{ __('spesora.footer.diagnostic_box_cta') }}
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
-
-            <div class="border-top border-white border-opacity-10 pt-3 text-center text-white-50 small">
-                <span>&copy; {{ date('Y') }} <strong>{{ __('spesora.brand.name') }} · {{ __('spesora.brand.sublocation') }}</strong>. {{ __('spesora.footer.rights') }}</span>
-            </div>
         </div>
-    </footer>
 
-    <!-- Bootstrap 5 JS Bundle -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <hr class="divider-d no-print">
 
-    <!-- Dark Mode & UI Scripts -->
+        <footer class="footer bg-dark no-print">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <p class="copyright font-alt">&copy; {{ date('Y') }}&nbsp;<a href="{{ localized_route('home') }}">{{ __('spesora.brand.name') }}</a> · {{ __('spesora.brand.sublocation') }} — {{ __('spesora.footer.rights') }}</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="footer-social-links">
+                            <a href="{{ localized_route('home') }}" title="Site web"><i class="fa fa-globe"></i></a>
+                            <a href="mailto:{{ config('spesora.support_email', 'contact@spesora.cm') }}" title="Email"><i class="fa fa-envelope"></i></a>
+                            <a href="{{ localized_route('diagnostic.create') }}" title="Diagnostic"><i class="fa fa-tachometer"></i></a>
+                            <a href="{{ localized_route('admin.dashboard') }}" title="Admin"><i class="fa fa-shield"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <div class="scroll-up no-print"><a href="#totop"><i class="fa fa-angle-double-up"></i></a></div>
+    </main>
+
+    <!-- Titan JavaScripts -->
+    <script src="{{ asset('titan/lib/jquery/dist/jquery.js') }}"></script>
+    <script src="{{ asset('titan/lib/bootstrap/dist/js/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('titan/lib/wow/dist/wow.js') }}"></script>
+    <script src="{{ asset('titan/lib/jquery.mb.ytplayer/dist/jquery.mb.YTPlayer.js') }}"></script>
+    <script src="{{ asset('titan/lib/isotope/dist/isotope.pkgd.js') }}"></script>
+    <script src="{{ asset('titan/lib/imagesloaded/imagesloaded.pkgd.js') }}"></script>
+    <script src="{{ asset('titan/lib/flexslider/jquery.flexslider.js') }}"></script>
+    <script src="{{ asset('titan/lib/owl.carousel/dist/owl.carousel.min.js') }}"></script>
+    <script src="{{ asset('titan/lib/smoothscroll.js') }}"></script>
+    <script src="{{ asset('titan/lib/magnific-popup/dist/jquery.magnific-popup.js') }}"></script>
+    <script src="{{ asset('titan/lib/simple-text-rotator/jquery.simple-text-rotator.min.js') }}"></script>
+    <script src="{{ asset('titan/js/plugins.js') }}"></script>
+    <script src="{{ asset('titan/js/main.js') }}"></script>
+
+    <!-- Dark Mode Script -->
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const themeToggleBtn = document.getElementById('themeToggleBtn');
@@ -531,10 +464,8 @@
                 document.documentElement.setAttribute('data-bs-theme', theme);
                 localStorage.setItem('spesora_theme', theme);
 
-                if (theme === 'dark') {
-                    themeIcon.className = 'bi bi-sun-fill text-warning';
-                } else {
-                    themeIcon.className = 'bi bi-moon-stars-fill text-dark';
+                if (themeIcon) {
+                    themeIcon.className = (theme === 'dark') ? 'bi bi-sun-fill text-warning' : 'bi bi-moon-stars-fill';
                 }
             }
 
@@ -544,8 +475,7 @@
             if (themeToggleBtn) {
                 themeToggleBtn.addEventListener('click', function () {
                     const activeTheme = document.documentElement.getAttribute('data-bs-theme');
-                    const nextTheme = activeTheme === 'dark' ? 'light' : 'dark';
-                    applyTheme(nextTheme);
+                    applyTheme(activeTheme === 'dark' ? 'light' : 'dark');
                 });
             }
         });

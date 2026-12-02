@@ -1,321 +1,346 @@
 @extends('layouts.app')
 
 @section('title', __('spesora.brand.name') . ' • ' . __('spesora.hero.title'))
+@section('navbar_class', 'navbar-transparent')
 
 @section('content')
-<div class="container py-2">
+<!-- Hero Section (Titan Parallax Full-Height avec bkgrnd.png) -->
+<section class="home-section home-parallax home-fade home-full-height bg-dark-60 agency-page-header bg-spesora-plum-bkgrnd" id="home" data-background="{{ asset('assets/img/bkgrnd.png') }}">
+    <div class="titan-caption">
+        <video autoplay muted loop playsinline style="opacity: 0.8; position: absolute; width: 100%; z-index: -2;">
+            <source src="{{ asset('assets/img/spesory.mp4') }}" type="video/mp4">
+            Une Erreur est survenue.
+        </video>
+        <div class="caption-content">
+            <div class="font-alt mb-20 titan-title-size-1" style="letter-spacing: 3px;">
+                {{ __('spesora.brand.badge_business') }} &middot; {{ __('spesora.brand.badge_software') }}
+            </div>
+            <h1 class="font-alt mb-30 titan-title-size-3" style="line-height: 1.25;">
+                {{ __('spesora.hero.title') }}
+            </h1>
+            <div class="font-serif mb-30" style="font-size: 16px; color: rgba(255,255,255,0.85);">
+                {{ __('spesora.hero.subtitle') }}
+            </div>
+            <div style="margin-bottom: 25px;">
+                <a class="btn btn-spesora-green btn-circle btn-lg" href="{{ localized_route('diagnostic.create') }}" style="margin: 5px;">
+                    <i class="fa fa-tachometer"></i> {{ __('spesora.hero.cta_diagnostic') }}
+                </a>
+                <a class="section-scroll btn btn-border-w btn-circle btn-lg" href="#services" style="margin: 5px;">
+                    {{ __('spesora.hero.cta_pillars') }}
+                </a>
+            </div>
+            <div class="font-alt" style="font-size: 11px; letter-spacing: 1.5px; color: rgba(255,255,255,0.75);">
+                <span style="margin: 0 10px;"><i class="fa fa-check text-success"></i> {{ __('spesora.hero.bullet1') }}</span>
+                <span style="margin: 0 10px;"><i class="fa fa-check text-success"></i> {{ __('spesora.hero.bullet2') }}</span>
+                <span style="margin: 0 10px;"><i class="fa fa-check text-success"></i> {{ __('spesora.hero.bullet3') }}</span>
+            </div>
+        </div>
+    </div>
+</section>
 
-    <!-- Hero Section avec bkgrnd.png en arrière-plan -->
-    <div class="p-4 p-md-5 mb-5 rounded-4 shadow-lg position-relative overflow-hidden text-white bg-spesora-pattern">
-        <div class="row align-items-center g-4">
-            <div class="col-lg-8 position-relative z-1 py-2">
-
-                <h1 class="display-4 fw-bold text-white mb-3 tracking-tight" style="line-height: 1.15;">
-                    {{ __('spesora.hero.title') }}
-                </h1>
-                
-                <p class="lead text-white-50 mb-4" style="font-size: 1.2rem;">
-                    <strong>{{ __('spesora.hero.subtitle') }}</strong>
-                </p>
-
-                <div class="d-flex flex-wrap gap-3 align-items-center">
-                    <a href="{{ localized_route('diagnostic.create') }}" class="btn btn-spesora-green btn-lg px-4 py-3 rounded-pill fw-bold text-white shadow-lg">
-                        <i class="bi bi-speedometer2 me-2"></i> {{ __('spesora.hero.cta_diagnostic') }}
-                    </a>
-                </div>
-
-                <div class="d-flex flex-wrap gap-4 mt-4 pt-3 border-top border-white border-opacity-15 text-white-50 small">
-                    <div><i class="bi bi-check2-circle text-warning me-1"></i> {{ __('spesora.hero.bullet1') }}</div>
-                    <div><i class="bi bi-check2-circle text-warning me-1"></i> {{ __('spesora.hero.bullet2') }}</div>
-                    <div><i class="bi bi-check2-circle text-warning me-1"></i> {{ __('spesora.hero.bullet3') }}</div>
+<div class="main">
+    <!-- Section 1: 4 Piliers / Services (Titan Features 4 Columns) -->
+    <section class="module" id="services">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-8 col-sm-offset-2">
+                    <h2 class="module-title font-alt">{{ __('spesora.pillars_section.title') }}</h2>
+                    <div class="module-subtitle font-serif">{{ __('spesora.pillars_section.subtitle') }}</div>
                 </div>
             </div>
 
-            <div class="col-lg-4 d-none d-lg-block position-relative z-1">
-                <div class="p-4 rounded-4 bg-black bg-opacity-40 border border-white border-opacity-20 shadow-lg text-start">
-                    <div class="d-flex align-items-center justify-content-between mb-3">
-                        <div class="text-uppercase small fw-bold text-warning" style="font-size: 0.72rem; letter-spacing: 0.05em;">
-                            {{ __('spesora.hero.commitment_title') }}
-                        </div>
-                        <img src="{{ asset('assets/img/spsr.png') }}" alt="{{ __('spesora.brand.name') }}" style="height: 30px; border-radius: 6px;">
+            <div class="row multi-columns-row">
+                <!-- Pilier 01 -->
+                <div class="col-md-3 col-sm-6 col-xs-12">
+                    <div class="features-item wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="features-icon"><span class="icon-speedometer"></span></div>
+                        <h3 class="features-title font-alt">{{ __('spesora.pillars_section.p1_title') }}</h3>
+                        <p>{{ __('spesora.pillars_section.p1_tagline') }}</p>
+                        <ul class="list-unstyled text-muted small" style="margin-top: 12px;">
+                            <li>&bull; {{ __('spesora.pillars_section.p1_bullet1') }}</li>
+                            <li>&bull; {{ __('spesora.pillars_section.p1_bullet2') }}</li>
+                            <li>&bull; {{ __('spesora.pillars_section.p1_bullet3') }}</li>
+                        </ul>
+                        <a href="{{ localized_route('diagnostic.create', ['target' => 'productivity_automation']) }}" class="btn btn-d btn-round btn-xs mt-10">
+                            {{ __('spesora.pillars_section.p1_cta') }} &rarr;
+                        </a>
                     </div>
-                    <h5 class="fw-bold text-white mb-2">{{ __('spesora.hero.commitment_h5') }}</h5>
-                    <p class="text-white-50 small mb-3">
-                        {{ __('spesora.hero.commitment_desc') }}
+                </div>
+
+                <!-- Pilier 02 -->
+                <div class="col-md-3 col-sm-6 col-xs-12">
+                    <div class="features-item wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="features-icon"><span class="icon-tools-2"></span></div>
+                        <h3 class="features-title font-alt">{{ __('spesora.pillars_section.p2_title') }}</h3>
+                        <p>{{ __('spesora.pillars_section.p2_tagline') }}</p>
+                        <ul class="list-unstyled text-muted small" style="margin-top: 12px;">
+                            <li>&bull; {{ __('spesora.pillars_section.p2_bullet1') }}</li>
+                            <li>&bull; {{ __('spesora.pillars_section.p2_bullet2') }}</li>
+                            <li>&bull; {{ __('spesora.pillars_section.p2_bullet3') }}</li>
+                        </ul>
+                        <a href="{{ localized_route('diagnostic.create', ['target' => 'client_management']) }}" class="btn btn-d btn-round btn-xs mt-10">
+                            {{ __('spesora.pillars_section.p2_cta') }} &rarr;
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Pilier 03 -->
+                <div class="col-md-3 col-sm-6 col-xs-12">
+                    <div class="features-item wow fadeInUp" data-wow-delay="0.3s">
+                        <div class="features-icon"><span class="icon-book-open"></span></div>
+                        <h3 class="features-title font-alt">{{ __('spesora.pillars_section.p3_title') }}</h3>
+                        <p>{{ __('spesora.pillars_section.p3_tagline') }}</p>
+                        <ul class="list-unstyled text-muted small" style="margin-top: 12px;">
+                            <li>&bull; {{ __('spesora.pillars_section.p3_bullet1') }}</li>
+                            <li>&bull; {{ __('spesora.pillars_section.p3_bullet2') }}</li>
+                            <li>&bull; {{ __('spesora.pillars_section.p3_bullet3') }}</li>
+                        </ul>
+                        <a href="{{ localized_route('diagnostic.create', ['target' => 'process_digitization']) }}" class="btn btn-d btn-round btn-xs mt-10">
+                            {{ __('spesora.pillars_section.p3_cta') }} &rarr;
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Pilier 04 -->
+                <div class="col-md-3 col-sm-6 col-xs-12">
+                    <div class="features-item wow fadeInUp" data-wow-delay="0.4s">
+                        <div class="features-icon"><span class="icon-lifesaver"></span></div>
+                        <h3 class="features-title font-alt">{{ __('spesora.pillars_section.p4_title') }}</h3>
+                        <p>{{ __('spesora.pillars_section.p4_tagline') }}</p>
+                        <ul class="list-unstyled text-muted small" style="margin-top: 12px;">
+                            <li>&bull; {{ __('spesora.pillars_section.p4_bullet1') }}</li>
+                            <li>&bull; {{ __('spesora.pillars_section.p4_bullet2') }}</li>
+                            <li>&bull; {{ __('spesora.pillars_section.p4_bullet3') }}</li>
+                        </ul>
+                        <a href="{{ localized_route('diagnostic.create', ['target' => 'cybersecurity']) }}" class="btn btn-d btn-round btn-xs mt-10">
+                            {{ __('spesora.pillars_section.p4_cta') }} &rarr;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: À Propos (Titan Split Side-Image avec bkgrnd.png & spsr.png) -->
+    <section class="module pt-0 pb-0" id="about">
+        <div class="row position-relative m-0">
+            <div class="col-xs-12 col-md-6 side-image bg-spesora-plum-grid" data-background="{{ asset('assets/img/grid.jpg') }}" style="display: flex; align-items: center; justify-content: center; padding: 60px 30px;">
+                <div class="text-center" style="color: #fff; max-width: 420px; background: rgba(0,0,0,0.45); padding: 35px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.15);">
+                    <div class="font-alt" style="font-size: 18px; letter-spacing: 2px; color: #facc15; margin-bottom: 8px;">{{ __('spesora.hero.commitment_title') }}</div>
+                    <h4 class="font-alt" style="color: #fff; margin-bottom: 12px;">{{ __('spesora.hero.commitment_h5') }}</h4>
+                    <p style="color: rgba(255,255,255,0.8); font-size: 13px; margin-bottom: 20px;">{{ __('spesora.hero.commitment_desc') }}</p>
+                    <div style="border-top: 1px solid rgba(255,255,255,0.15); padding-top: 15px;">
+                        <span style="font-size: 28px; font-weight: 700; color: #4ade80;">{{ max($totalDiagnostics ?? 0, 1) }}</span>
+                        <div class="font-alt" style="font-size: 11px; letter-spacing: 1px; color: rgba(255,255,255,0.75);">{{ __('spesora.hero.diagnostics_count') }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xs-12 col-md-6 col-md-offset-6 side-image-text">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="font-alt" style="font-size: 11px; letter-spacing: 2px; color: var(--spesora-green); margin-bottom: 6px;">{{ __('spesora.about.tag') }}</div>
+                        <h2 class="module-title font-alt align-left">{{ __('spesora.about.title') }}</h2>
+                        <div class="module-subtitle font-serif align-left" style="margin-bottom: 20px;">
+                            {{ __('spesora.about.headline') }}
+                        </div>
+                        <p>{{ __('spesora.about.desc') }}</p>
+
+                        <div class="row mt-20">
+                            <div class="col-sm-6">
+                                <div class="alt-features-item mt-10">
+                                    <div class="alt-features-icon"><span class="icon-focus"></span></div>
+                                    <h3 class="alt-features-title font-alt">{{ __('spesora.about.vision_title') }}</h3>
+                                    {{ __('spesora.about.vision_desc') }}
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="alt-features-item mt-10">
+                                    <div class="alt-features-icon"><span class="icon-shield"></span></div>
+                                    <h3 class="alt-features-title font-alt">{{ __('spesora.about.adoption_title') }}</h3>
+                                    {{ __('spesora.about.adoption_desc') }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Notre Méthode en Cinq Étapes -->
+    <section class="module" id="methode">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-8 col-sm-offset-2">
+                    <h2 class="module-title font-alt">{{ __('spesora.method.title') }}</h2>
+                    <div class="module-subtitle font-serif">{{ __('spesora.method.subtitle') }}</div>
+                </div>
+            </div>
+
+            <div class="row multi-columns-row">
+                @php
+                    $stepIcons = ['01' => 'icon-magnifying-glass', '02' => 'icon-lightbulb', '03' => 'icon-gears', '04' => 'icon-presentation', '05' => 'icon-lifesaver'];
+                @endphp
+                @foreach(__('spesora.method.steps') as $stepNum => $m)
+                <div class="col-md-4 col-sm-6 col-xs-12">
+                    <div class="alt-features-item wow fadeInUp" data-wow-delay="0.{{ $loop->iteration }}s">
+                        <div class="alt-features-icon"><span class="{{ $stepIcons[$stepNum] ?? 'icon-layers' }}"></span></div>
+                        <h3 class="alt-features-title font-alt">{{ $stepNum }}. {{ $m['title'] }}</h3>
+                        <p>{{ $m['description'] }}</p>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+
+            <div class="row mt-30">
+                <div class="col-sm-12 text-center">
+                    <a href="{{ localized_route('diagnostic.create') }}" class="btn btn-d btn-round btn-lg">
+                        <i class="fa fa-arrow-circle-right"></i> {{ __('spesora.method.cta') }}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Callout Dark Banner avec bkgrnd.png -->
+    <section class="module-small bg-dark bg-spesora-bkgrnd">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-8">
+                    <div class="callout-text font-alt">
+                        <h3 class="callout-title">{{ __('spesora.banner_final.title') }}</h3>
+                        <p>{{ __('spesora.banner_final.desc') }}</p>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="callout-btn-box">
+                        <a class="btn btn-w btn-round" href="{{ localized_route('diagnostic.create') }}">
+                            <i class="fa fa-play-circle"></i> {{ __('spesora.banner_final.cta_diagnostic') }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Références (Titan Parallax Dark Section avec bkgrnd.png) -->
+    <section class="module bg-dark-60 parallax-bg bg-spesora-plum-bkgrnd" id="references" data-background="{{ asset('assets/img/bkgrnd.png') }}">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-8 col-sm-offset-2">
+                    <h2 class="module-title font-alt">{{ __('spesora.references.title') }}</h2>
+                    <div class="module-subtitle font-serif" style="color: rgba(255,255,255,0.85);">
+                        {{ __('spesora.references.intro') }}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row multi-columns-row">
+                @foreach(__('spesora.references.projects') as $proj)
+                <div class="col-md-3 col-sm-6 col-xs-12">
+                    <div class="content-box" style="background: rgba(0,0,0,0.42); padding: 25px; border: 1px solid rgba(255,255,255,0.12); min-height: 190px;">
+                        <div class="content-box-image" style="margin-bottom: 12px;">
+                            <span class="label label-warning font-alt">{{ $proj['clients'] }}</span>
+                        </div>
+                        <h5 class="content-box-title font-alt" style="color: #fff;">{{ $proj['title'] }}</h5>
+                    </div>
+                </div>
+                @endforeach
+            </div>
+
+            <div class="row mt-30">
+                <div class="col-sm-12 text-center">
+                    <p class="font-serif" style="color: rgba(255,255,255,0.9); font-size: 15px; margin-bottom: 15px;">
+                        {{ __('spesora.references.promise') }}
                     </p>
-                    <div class="p-3 rounded-3 bg-white bg-opacity-10 border border-white border-opacity-10 text-center">
-                        <div class="fs-2 fw-bold text-warning">{{ max($totalDiagnostics ?? 0, 1) }}</div>
-                        <div class="text-light small">{{ __('spesora.hero.diagnostics_count') }}</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Section: À PROPOS DE NOUS avec bkgrnd.png -->
-    <div class="p-4 p-md-5 mb-5 shadow-sm bg-spesora-pattern-light border-0" id="about">
-        <div class="row align-items-center">
-            <div class="col-lg-12">
-                <span class="text-uppercase fw-bold text-spesora-plum small" style="letter-spacing: 0.08em;">
-                    {{ __('spesora.about.tag') }}
-                </span>
-                <h2 class="display-6 fw-bold text-dark mt-1 mb-3">{{ __('spesora.about.title') }}</h2>
-                <div class="border-start border-4 border-success ps-3 mb-3">
-                    <h5 class="fw-bold text-dark mb-0">
-                        {{ __('spesora.about.headline') }}
-                    </h5>
-                </div>
-                <p class="text-muted mb-4">
-                    {{ __('spesora.about.desc') }}
-                </p>
-
-                <div class="row g-3">
-                    <div class="col-sm-6">
-                        <div class="p-3 rounded-3 border border-success border-opacity-50 h-100" style="background-color: var(--spesora-green-light);">
-                            <div class="fw-bold text-success mb-1 d-flex align-items-center gap-2">
-                                <i class="bi bi-eye-fill"></i> {{ __('spesora.about.vision_title') }}
-                            </div>
-                            <div class="small text-muted">{{ __('spesora.about.vision_desc') }}</div>
-                        </div>
-                    </div>
-                    <div class="col-sm-6">
-                        <div class="p-3 rounded-3 border h-100" style="background-color: rgba(88,42,61,0.06); border-color: rgba(88,42,61,0.2) !important;">
-                            <div class="fw-bold text-spesora-plum mb-1 d-flex align-items-center gap-2">
-                                <i class="bi bi-shield-check"></i> {{ __('spesora.about.adoption_title') }}
-                            </div>
-                            <div class="small text-muted">{{ __('spesora.about.adoption_desc') }}</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Section: Ce que SPESORA apporte (4 Piliers) -->
-    <div class="mb-5 pt-3" id="services">
-        <div class="text-center mb-5" style="max-width: 820px; margin: 0 auto;">
-            <span class="pill-badge pill-plum mb-2">{{ __('spesora.pillars_section.tag') }}</span>
-            <h2 class="display-5 fw-bold text-dark">{{ __('spesora.pillars_section.title') }}</h2>
-            <p class="text-muted fs-5">
-                {{ __('spesora.pillars_section.subtitle') }}
-            </p>
-        </div>
-
-        <div class="row g-4">
-            <!-- Pilier 1 : Audit de performance (avec bkgrnd.png) -->
-            <div class="col-lg-3 col-md-6">
-                <div class="card h-100 card-custom hover-lift p-4 d-flex flex-column justify-content-between text-white bg-spesora-pattern" 
-                     style="border-top: 5px solid var(--spesora-green);">
-                    <div>
-                        <div class="d-flex align-items-center justify-content-between mb-3">
-                            <span class="badge bg-white bg-opacity-50 text-white rounded-pill px-3 py-1">{{ __('spesora.pillars_section.p1_badge') }}</span>
-                            <div class="fs-3 text-warning"><i class="bi bi-speedometer2"></i></div>
-                        </div>
-                        <h4 class="fw-bold mb-3 text-white">{{ __('spesora.pillars_section.p1_title') }}</h4>
-                        <p class="text-white-50 small mb-4" style="line-height: 1.6;">
-                            {{ __('spesora.pillars_section.p1_tagline') }}
-                        </p>
-                        <div class="bg-black bg-opacity-30 p-3 rounded-3 mb-4 small text-white-50 border border-white border-opacity-10">
-                            <div class="text-white fw-bold mb-1" style="font-size: 0.75rem;">
-                                {{ app()->getLocale() === 'en' ? 'Key highlights:' : 'Points clés :' }}
-                            </div>
-                            <ul class="list-unstyled mb-0 ps-0">
-                                <li class="mb-1"><i class="bi bi-check2 text-warning me-1"></i> {{ __('spesora.pillars_section.p1_bullet1') }}</li>
-                                <li class="mb-1"><i class="bi bi-check2 text-warning me-1"></i> {{ __('spesora.pillars_section.p1_bullet2') }}</li>
-                                <li class="mb-1"><i class="bi bi-check2 text-warning me-1"></i> {{ __('spesora.pillars_section.p1_bullet3') }}</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Pilier 2 : Intégration de logiciels -->
-            <div class="col-lg-3 col-md-6">
-                <div class="card h-100 card-custom hover-lift p-4 d-flex flex-column justify-content-between border-top border-4 border-success bg-spesora-pattern-light">
-                    <div>
-                        <div class="d-flex align-items-center justify-content-between mb-3">
-                            <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1">{{ __('spesora.pillars_section.p2_badge') }}</span>
-                            <div class="fs-3 text-success"><i class="bi bi-grid-1x2"></i></div>
-                        </div>
-                        <h4 class="fw-bold mb-3 text-dark">{{ __('spesora.pillars_section.p2_title') }}</h4>
-                        <p class="text-muted small mb-4" style="line-height: 1.6;">
-                            {{ __('spesora.pillars_section.p2_tagline') }}
-                        </p>
-                        <div class="bg-light p-3 rounded-3 mb-4 small text-secondary border">
-                            <div class="text-dark fw-bold mb-1" style="font-size: 0.75rem;">
-                                {{ app()->getLocale() === 'en' ? 'Components:' : 'Composantes :' }}
-                            </div>
-                            <ul class="list-unstyled mb-0 ps-0">
-                                <li class="mb-1"><i class="bi bi-arrow-right-short text-success"></i> {{ __('spesora.pillars_section.p2_bullet1') }}</li>
-                                <li class="mb-1"><i class="bi bi-arrow-right-short text-success"></i> {{ __('spesora.pillars_section.p2_bullet2') }}</li>
-                                <li class="mb-1"><i class="bi bi-arrow-right-short text-success"></i> {{ __('spesora.pillars_section.p2_bullet3') }}</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Pilier 3 : Formation -->
-            <div class="col-lg-3 col-md-6">
-                <div class="card h-100 card-custom hover-lift p-4 d-flex flex-column justify-content-between border-top border-4 bg-spesora-pattern-light" style="border-top-color: var(--spesora-plum) !important;">
-                    <div>
-                        <div class="d-flex align-items-center justify-content-between mb-3">
-                            <span class="pill-badge pill-plum">{{ __('spesora.pillars_section.p3_badge') }}</span>
-                            <div class="fs-3 text-spesora-plum"><i class="bi bi-mortarboard"></i></div>
-                        </div>
-                        <h4 class="fw-bold mb-3 text-dark">{{ __('spesora.pillars_section.p3_title') }}</h4>
-                        <p class="text-muted small mb-4" style="line-height: 1.6;">
-                            {{ __('spesora.pillars_section.p3_tagline') }}
-                        </p>
-                        <div class="bg-light p-3 rounded-3 mb-4 small text-secondary border">
-                            <div class="text-dark fw-bold mb-1" style="font-size: 0.75rem;">
-                                {{ app()->getLocale() === 'en' ? 'Programs:' : 'Programmes :' }}
-                            </div>
-                            <ul class="list-unstyled mb-0 ps-0">
-                                <li class="mb-1"><i class="bi bi-arrow-right-short text-spesora-plum"></i> {{ __('spesora.pillars_section.p3_bullet1') }}</li>
-                                <li class="mb-1"><i class="bi bi-arrow-right-short text-spesora-plum"></i> {{ __('spesora.pillars_section.p3_bullet2') }}</li>
-                                <li class="mb-1"><i class="bi bi-arrow-right-short text-spesora-plum"></i> {{ __('spesora.pillars_section.p3_bullet3') }}</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Pilier 4 : Support technique -->
-            <div class="col-lg-3 col-md-6">
-                <div class="card h-100 card-custom hover-lift p-4 d-flex flex-column justify-content-between border-top border-4 border-success bg-spesora-pattern-light">
-                    <div>
-                        <div class="d-flex align-items-center justify-content-between mb-3">
-                            <span class="badge bg-success-subtle text-success rounded-pill px-3 py-1">{{ __('spesora.pillars_section.p4_badge') }}</span>
-                            <div class="fs-3 text-success"><i class="bi bi-headset"></i></div>
-                        </div>
-                        <h4 class="fw-bold mb-3 text-dark">{{ __('spesora.pillars_section.p4_title') }}</h4>
-                        <p class="text-muted small mb-4" style="line-height: 1.6;">
-                            {{ __('spesora.pillars_section.p4_tagline') }}
-                        </p>
-                        <div class="bg-light p-3 rounded-3 mb-4 small text-secondary border">
-                            <div class="text-dark fw-bold mb-1" style="font-size: 0.75rem;">
-                                {{ app()->getLocale() === 'en' ? 'Support options:' : 'Modalités :' }}
-                            </div>
-                            <ul class="list-unstyled mb-0 ps-0">
-                                <li class="mb-1"><i class="bi bi-arrow-right-short text-success"></i> {{ __('spesora.pillars_section.p4_bullet1') }}</li>
-                                <li class="mb-1"><i class="bi bi-arrow-right-short text-success"></i> {{ __('spesora.pillars_section.p4_bullet2') }}</li>
-                                <li class="mb-1"><i class="bi bi-arrow-right-short text-success"></i> {{ __('spesora.pillars_section.p4_bullet3') }}</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Section: Notre Méthode en Cinq Étapes avec bkgrnd.png -->
-    <div class="card card-custom p-4 p-md-5 mb-5 shadow-sm bg-spesora-pattern-light border-0" id="methode">
-        <div class="text-center mb-5" style="max-width: 760px; margin: 0 auto;">
-            <span class="text-uppercase fw-bold text-success small" style="letter-spacing: 0.08em;">{{ __('spesora.method.tag') }}</span>
-            <h2 class="display-6 fw-bold text-dark mt-1">{{ __('spesora.method.title') }}</h2>
-            <p class="text-muted">{{ __('spesora.method.subtitle') }}</p>
-        </div>
-
-        <div class="row g-3 text-center">
-            @foreach(__('spesora.method.steps') as $stepNum => $m)
-            <div class="col-lg col-md-4 col-sm-6">
-                <div class="card p-3 h-100 border rounded-4 hover-lift d-flex flex-column justify-content-between bg-white shadow-sm">
-                    <div>
-                        <div class="display-6 fw-bold text-spesora-plum mb-2" style="font-family: monospace;">{{ $stepNum }}</div>
-                        <h5 class="fw-bold text-dark mb-2">{{ $m['title'] }}</h5>
-                        <p class="text-muted small mb-0">{{ $m['description'] }}</p>
-                    </div>
-                    <div class="mt-3 pt-2 border-top border-secondary border-opacity-10 text-success small fw-semibold">
-                        {{ str_replace(':step', $stepNum, __('spesora.method.step_label')) }}
-                    </div>
-                </div>
-            </div>
-            @endforeach
-        </div>
-
-        <div class="text-center mt-4 pt-2">
-            <a href="{{ localized_route('diagnostic.create') }}" class="btn btn-spesora rounded-pill px-4 py-2">
-                <i class="bi bi-arrow-right-circle me-1"></i> {{ __('spesora.method.cta') }}
-            </a>
-        </div>
-    </div>
-
-    <!-- Section: Valeurs Ajoutées & Marchés Cibles avec bkgrnd.png -->
-    <div class="row g-4 mb-5">
-        <!-- Valeurs Ajoutées -->
-        <div class="col-lg-6">
-            <div class="card card-custom p-4 h-100 bg-spesora-pattern-light">
-                <span class="text-uppercase fw-bold text-spesora-plum small mb-2 d-block" style="letter-spacing: 0.08em;">{{ __('spesora.values.tag') }}</span>
-                <h3 class="fw-bold mb-3 text-dark">{{ __('spesora.values.title') }}</h3>
-                <div class="vstack gap-3">
-                    @php
-                        $valIcons = ['bi-award', 'bi-geo-alt', 'bi-lightning-charge', 'bi-people', 'bi-hand-thumbs-up'];
-                    @endphp
-                    @foreach(__('spesora.values.items') as $idx => $val)
-                    <div class="d-flex align-items-start gap-3 p-2 rounded-3 border bg-white">
-                        <div class="rounded-circle p-2 bg-spesora-green text-white fs-5 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
-                            <i class="bi {{ $valIcons[$idx] ?? 'bi-check' }}"></i>
-                        </div>
-                        <div>
-                            <strong class="text-dark d-block">{{ $val['title'] }}</strong>
-                            <span class="text-muted small">{{ $val['description'] }}</span>
-                        </div>
-                    </div>
-                    @endforeach
-                </div>
-            </div>
-        </div>
-
-        <!-- Marchés Cibles -->
-        <div class="col-lg-6">
-            <div class="card card-custom p-4 h-100 bg-spesora-pattern-light">
-                <span class="text-uppercase fw-bold text-success small mb-2 d-block" style="letter-spacing: 0.08em;">{{ __('spesora.markets.tag') }}</span>
-                <h3 class="fw-bold mb-3 text-dark">{{ __('spesora.markets.title') }}</h3>
-                <div class="row g-3">
-                    @php
-                        $mktIcons = ['bi-building', 'bi-bank', 'bi-mortarboard', 'bi-person-badge'];
-                    @endphp
-                    @foreach(__('spesora.markets.items') as $idx => $mkt)
-                    <div class="col-sm-6">
-                        <div class="p-3 rounded-4 border h-100 hover-lift bg-white">
-                            <div class="fs-2 text-spesora-plum mb-2"><i class="bi {{ $mktIcons[$idx] ?? 'bi-briefcase' }}"></i></div>
-                            <h6 class="fw-bold text-dark mb-1">{{ $mkt['title'] }}</h6>
-                            <p class="text-muted small mb-0">{{ $mkt['description'] }}</p>
-                        </div>
-                    </div>
-                    @endforeach
-                </div>
-
-                <div class="mt-4 p-3 rounded-3 bg-white border text-center">
-                    <div class="small text-muted mb-2">{{ __('spesora.markets.subtext') }}</div>
-                    <a href="{{ localized_route('diagnostic.create') }}" class="btn btn-spesora btn-sm">
-                        {{ __('spesora.markets.cta') }} &rarr;
+                    <a href="mailto:{{ config('spesora.support_email') }}?subject=Mission" class="btn btn-border-w btn-round">
+                        {{ __('spesora.references.cta') }} &rarr;
                     </a>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Bannière CTA Finale avec bkgrnd.png -->
-    <div class="p-4 p-md-5 rounded-4 text-white text-center shadow-lg position-relative overflow-hidden mb-4 bg-spesora-pattern" 
-         style="border-top: 4px solid #444;">
-        <div class="position-relative z-1" style="max-width: 720px; margin: 0 auto;">
-            <div class="pill-badge text-dark fw-bold mb-3">{{ __('spesora.banner_final.badge') }}</div>
-            <h2 class="display-6 fw-bold mb-3 text-white">{{ __('spesora.banner_final.title') }}</h2>
-            <p class="lead opacity-90 mb-4" style="font-size: 1.1rem;">
-                {{ __('spesora.banner_final.desc') }}
-            </p>
-            <div class="d-flex justify-content-center gap-3 flex-wrap">
-                <a href="{{ localized_route('diagnostic.create') }}" class="btn btn-warning btn-lg px-4 py-3 rounded-pill fw-bold text-dark shadow">
-                    <i class="bi bi-play-circle-fill me-2"></i> {{ __('spesora.banner_final.cta_diagnostic') }}
-                </a>
-                <a href="mailto:{{ config('spesora.support_email') }}" class="btn btn-outline-light btn-lg px-4 py-3 rounded-pill">
-                    <i class="bi bi-envelope me-2"></i> {{ __('spesora.banner_final.cta_contact') }}
-                </a>
+    <!-- Section 6: Valeurs Ajoutées & Marchés Cibles -->
+    <section class="module" id="valeurs">
+        <div class="container">
+            <div class="row">
+                <!-- Valeurs Ajoutées -->
+                <div class="col-sm-6">
+                    <h4 class="font-alt mb-30">{{ __('spesora.values.title') }}</h4>
+                    <div class="panel-group" id="valuesAccordion">
+                        @foreach(__('spesora.values.items') as $idx => $val)
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <h4 class="panel-title font-alt">
+                                    <a data-toggle="collapse" data-parent="#valuesAccordion" href="#val{{ $idx }}" class="{{ $idx > 0 ? 'collapsed' : '' }}">
+                                        {{ $val['title'] }}
+                                    </a>
+                                </h4>
+                            </div>
+                            <div class="panel-collapse collapse {{ $idx === 0 ? 'in' : '' }}" id="val{{ $idx }}">
+                                <div class="panel-body">{{ $val['description'] }}</div>
+                            </div>
+                        </div>
+                        @endforeach
+                    </div>
+                </div>
+
+                <!-- Marchés Cibles & Engagements -->
+                <div class="col-sm-6">
+                    <h4 class="font-alt mb-30">{{ __('spesora.markets.title') }}</h4>
+                    <div class="row">
+                        @php
+                            $mktIcons = ['icon-briefcase', 'icon-global', 'icon-book-open', 'icon-profile-male'];
+                        @endphp
+                        @foreach(__('spesora.markets.items') as $idx => $mkt)
+                        <div class="col-sm-6">
+                            <div class="alt-features-item mt-10">
+                                <div class="alt-features-icon"><span class="{{ $mktIcons[$idx] ?? 'icon-layers' }}"></span></div>
+                                <h3 class="alt-features-title font-alt">{{ $mkt['title'] }}</h3>
+                                <p>{{ $mkt['description'] }}</p>
+                            </div>
+                        </div>
+                        @endforeach
+                    </div>
+                    <div class="mt-20">
+                        <a href="{{ localized_route('diagnostic.create') }}" class="btn btn-d btn-round btn-block">
+                            {{ __('spesora.markets.cta') }} &rarr;
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
+    </section>
 
+    <hr class="divider-w">
+
+    <!-- Section 7: Mission & Vision -->
+    <section class="module-small" id="engagements">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-8 col-sm-offset-2">
+                    <h2 class="module-title font-alt">{{ __('spesora.engagements.title') }}</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="spesora-card" style="border-left: 4px solid var(--spesora-plum);">
+                        <span class="label label-default font-alt">{{ __('spesora.engagements.mission_label') }}</span>
+                        <h4 class="font-alt mt-10">{{ __('spesora.engagements.mission_title') }}</h4>
+                        <p class="text-muted mb-0">{{ __('spesora.engagements.mission_desc') }}</p>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="spesora-card" style="border-left: 4px solid var(--spesora-green);">
+                        <span class="label label-success font-alt">{{ __('spesora.engagements.vision_label') }}</span>
+                        <h4 class="font-alt mt-10">{{ __('spesora.engagements.vision_title') }}</h4>
+                        <p class="text-muted mb-0">{{ __('spesora.engagements.vision_desc') }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 </div>
 @endsection
