@@ -256,6 +256,241 @@
             background-color: #1d1924;
         }
 
+        /* Responsive : Tablette & Mobile */
+        html, body {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+
+        .home-section .titan-caption video {
+            position: absolute !important;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto !important;
+            height: auto !important;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        /* Tablette (<= 991px) */
+        @media (max-width: 991px) {
+            .navbar-custom .nav > li > a {
+                padding: 15px 7px;
+                font-size: 10px;
+                letter-spacing: 1px;
+            }
+            .nav-utility-btn {
+                padding: 4px 7px;
+                font-size: 10px;
+                margin-left: 4px;
+            }
+            .titan-title-size-3 {
+                font-size: 34px !important;
+                letter-spacing: 4px !important;
+            }
+            .module {
+                padding: 75px 0;
+            }
+            .module-small {
+                padding: 45px 0;
+            }
+            .side-image {
+                position: relative !important;
+                height: auto !important;
+                min-height: 260px;
+                width: 100% !important;
+                padding: 45px 20px !important;
+            }
+            .side-image-text {
+                padding: 40px 25px !important;
+                margin-left: 0 !important;
+            }
+            #references .content-box {
+                min-height: 160px !important;
+                margin-bottom: 20px;
+            }
+        }
+
+        /* Mobile (<= 767px) */
+        @media (max-width: 767px) {
+            .navbar-custom .container {
+                padding: 4px 15px !important;
+            }
+            .navbar-custom .navbar-brand {
+                height: 50px;
+                padding: 6px 0;
+            }
+            .brand-logo-img {
+                height: 34px !important;
+                max-height: 34px !important;
+                width: auto;
+            }
+            .navbar-custom .navbar-collapse {
+                max-height: 82vh;
+                overflow-y: auto;
+                border-top: 1px solid rgba(255, 255, 255, 0.12);
+                padding-bottom: 15px;
+            }
+            .navbar-custom .navbar-nav {
+                margin: 8px 0;
+            }
+            .navbar-custom .nav > li > a {
+                padding: 10px 15px !important;
+                font-size: 12px !important;
+            }
+            .nav-utility-btn {
+                margin: 8px 15px 4px !important;
+                display: inline-block;
+            }
+
+            /* Hero Mobile */
+            .home-section.home-full-height {
+                min-height: 100vh;
+                height: auto !important;
+                padding: 85px 0 55px;
+                display: flex;
+                align-items: center;
+            }
+            .home-section .titan-caption {
+                position: relative !important;
+                height: auto !important;
+                display: block !important;
+            }
+            .home-section .caption-content {
+                padding: 20px 15px !important;
+            }
+            .titan-title-size-1 {
+                font-size: 11px !important;
+                letter-spacing: 1.5px !important;
+                margin-bottom: 12px !important;
+            }
+            .titan-title-size-3 {
+                font-size: 24px !important;
+                letter-spacing: 2px !important;
+                line-height: 1.3 !important;
+                margin-bottom: 16px !important;
+            }
+            .home-section .caption-content .font-serif {
+                font-size: 14px !important;
+                margin-bottom: 20px !important;
+            }
+            .home-section .caption-content .font-alt span {
+                display: block;
+                margin: 5px 0 !important;
+            }
+
+            /* Sections & Titres */
+            .module {
+                padding: 50px 0 !important;
+            }
+            .module-small {
+                padding: 35px 0 !important;
+            }
+            .module-title {
+                font-size: 22px !important;
+                letter-spacing: 2px !important;
+            }
+            .module-subtitle {
+                font-size: 14px !important;
+                margin-bottom: 30px !important;
+            }
+            .about-page-header {
+                padding: 85px 0 35px !important;
+            }
+            .about-page-header .text-right {
+                text-align: left !important;
+                margin-top: 15px;
+                padding-top: 0 !important;
+            }
+            .about-page-header .btn {
+                margin: 4px 4px 4px 0 !important;
+            }
+
+            /* Cartes, Piliers, Callout & Références */
+            .features-item {
+                margin-bottom: 30px;
+                padding: 0 10px;
+            }
+            .alt-features-item {
+                margin-top: 25px !important;
+            }
+            .spesora-card {
+                padding: 18px 15px !important;
+                margin-bottom: 18px !important;
+            }
+            .callout-text {
+                text-align: center;
+                margin-bottom: 18px;
+            }
+            .callout-btn-box {
+                text-align: center;
+            }
+            #references .content-box {
+                min-height: auto !important;
+                padding: 20px !important;
+            }
+
+            /* Formulaires, Boutons & Rapport */
+            .btn-lg {
+                font-size: 12px !important;
+                padding: 11px 18px !important;
+                white-space: normal !important;
+                line-height: 1.4 !important;
+            }
+            form .text-right {
+                text-align: center !important;
+                margin-top: 15px;
+            }
+            form .text-right .btn {
+                width: 100%;
+            }
+            .btn-group.btn-group-xs {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px;
+                margin-top: 10px;
+            }
+            .btn-group.btn-group-xs .btn {
+                float: none;
+                border-radius: 3px !important;
+            }
+            .table-responsive {
+                border: 0;
+            }
+
+            /* Footer Mobile */
+            .module-small.bg-dark .widget {
+                margin-bottom: 30px;
+            }
+            .footer .copyright,
+            .footer .footer-social-links {
+                text-align: center !important;
+                float: none !important;
+            }
+            .footer .footer-social-links {
+                margin-top: 10px;
+            }
+        }
+
+        /* Petit Mobile (<= 480px) */
+        @media (max-width: 480px) {
+            .titan-title-size-3 {
+                font-size: 20px !important;
+                letter-spacing: 1px !important;
+            }
+            .home-section .caption-content .btn-lg {
+                display: block;
+                width: 100%;
+                margin: 8px 0 !important;
+            }
+            #spesoraRadarChart {
+                max-height: 220px !important;
+            }
+        }
+
         @media print {
             .no-print, .navbar-custom, .footer, .scroll-up, .page-loader {
                 display: none !important;

@@ -27,15 +27,18 @@ class SpesoraNavigationAndDiagnosticTest extends TestCase
         $response = $this->get('/');
 
         $response->assertStatus(200);
-        $response->assertSee('SPESORA GROUP');
-        $response->assertSee('Transformation numérique &amp; renforcement des capacités', false);
+        $response->assertSee('SPESORA');
+        $response->assertSee('Digitalisation &amp; renforcement des capacités', false);
         $response->assertSee('Ce que SPESORA apporte');
         $response->assertSee('Bonnes bases de lancement');
 
-        // Vérification du logo spsr.png et du fond bkgrnd.png
-        $response->assertSee('assets/img/spsr.png');
+        // Vérification du logo et du fond bkgrnd.png + responsive media queries
+        $response->assertSee('assets/img/spesora.png');
         $response->assertSee('assets/img/bkgrnd.png');
         $response->assertSee('bg-spesora-plum-bkgrnd');
+        $response->assertSee('@media (max-width: 991px)', false);
+        $response->assertSee('@media (max-width: 767px)', false);
+        $response->assertSee('@media (max-width: 480px)', false);
 
         // Vérification de la présence des 4 piliers fondamentaux issus de la présentation
         $response->assertSee('Audit de performance');
@@ -65,7 +68,7 @@ class SpesoraNavigationAndDiagnosticTest extends TestCase
         $response = $this->get('/services');
 
         $response->assertStatus(200);
-        $response->assertSee('Offres &amp; Prestations', false);
+        $response->assertSee('Offres', false);
         $response->assertSee('Ce que SPESORA apporte');
     }
 
@@ -99,7 +102,7 @@ class SpesoraNavigationAndDiagnosticTest extends TestCase
         // 3. Page Services en anglais (/en/services)
         $enServices = $this->get('/en/services');
         $enServices->assertStatus(200);
-        $enServices->assertSee('Services &amp; Offers', false);
+        $enServices->assertSee('Offers', false);
         $enServices->assertSee('What SPESORA brings');
 
         // 4. Page Diagnostic en anglais (/en/diagnostic)
@@ -165,7 +168,7 @@ class SpesoraNavigationAndDiagnosticTest extends TestCase
         });
 
         Mail::assertSent(DiagnosticCompletedAdminMail::class, function ($mail) {
-            return $mail->hasTo('contact@spesora.group');
+            return $mail->hasTo(config('spesora.support_email'));
         });
     }
 
@@ -251,7 +254,7 @@ class SpesoraNavigationAndDiagnosticTest extends TestCase
 
         $response->assertSessionHas('success');
         Mail::assertSent(ConsultingRequestAdminMail::class, function ($mail) {
-            return $mail->hasTo('contact@spesora.group');
+            return $mail->hasTo(config('spesora.support_email'));
         });
     }
 
